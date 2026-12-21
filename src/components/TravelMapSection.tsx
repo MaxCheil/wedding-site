@@ -471,7 +471,7 @@ export const TravelMapSection: React.FC = () => {
                   Notre Ligne du Temps
                 </h2>
                 <p className="text-xs text-[#6B5649]">
-                  Souvenirs &amp; tampons de voyage (2018 – 2025)
+                  Souvenirs &amp; tampons de voyage (2018 – 2026)
                 </p>
               </div>
             </div>
