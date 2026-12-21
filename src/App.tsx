@@ -49,17 +49,17 @@ export function App() {
   }, [activePage]);
 
   return (
-    <div className="bg-parchment-texture flex min-h-screen flex-col text-[#4A2B1D]">
+    <div className="bg-parchment-texture flex min-h-screen flex-col overflow-x-hidden text-[#4A2B1D]">
       {/* Barre de navigation */}
       <header className="sticky top-0 z-40 border-b border-[#9E4424]/15 bg-[#FAF6EE]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="text-left font-serif text-lg font-bold tracking-wide text-[#9E4424] transition hover:opacity-80 sm:text-xl"
+            className="text-left font-serif text-base font-bold tracking-wide text-[#9E4424] transition hover:opacity-80 sm:text-xl"
           >
             CAMILLE &amp; MAXENCE <span className="font-normal text-[#C66D49]">•</span>{' '}
-            <span className="text-base font-semibold text-[#4A2B1D]">
+            <span className="text-sm font-semibold text-[#4A2B1D] sm:text-base">
               {WEDDING_CONFIG.dateShort}
             </span>
           </button>

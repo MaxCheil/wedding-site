@@ -40,18 +40,18 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
   return (
     <div className="relative overflow-hidden">
       {/* Hero inspiré directement de la couverture terracotta du faire-part */}
-      <section className="px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pt-12">
-        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-6 sm:p-10">
+      <section className="px-3 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-8 lg:px-8 lg:pt-12">
+        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-3.5 sm:p-10">
           {/* Couronne de feuillage sur les 4 côtés comme sur le faire-part */}
           <BotanicalFrame light />
-          <div className="relative z-10 px-4 py-8 text-center sm:px-10 sm:py-12">
-            <MonogramCM light className="mx-auto h-24 w-28 sm:h-28 sm:w-32" />
+          <div className="relative z-10 px-3 py-8 text-center sm:px-10 sm:py-12">
+            <MonogramCM light className="mx-auto h-20 w-24 sm:h-28 sm:w-32" />
 
-            <p className="mt-3 font-serif text-xl font-medium tracking-wide text-[#FAF6EE] sm:text-2xl">
+            <p className="mt-2 font-serif text-lg font-medium tracking-wide text-[#FAF6EE] sm:mt-3 sm:text-2xl">
               Camille &amp; Maxence
             </p>
 
-            <h1 className="mt-3 font-script text-4xl leading-tight text-[#FAF6EE] sm:text-6xl">
+            <h1 className="mt-2.5 font-script text-[2.15rem] leading-tight text-[#FAF6EE] sm:mt-3 sm:text-6xl">
               Samedi 11 Septembre 2027
             </h1>
 
@@ -65,12 +65,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             </p>
 
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#FAF6EE]/85 sm:text-base">
-              Nous avons le plaisir de vous inviter à célébrer notre mariage, de la cérémonie laïque
-              jusqu’au rebond du lendemain.
+              Nous avons le plaisir de vous inviter à célébrer notre mariage à La Ferme d’Hercule.
             </p>
 
             {/* Compte à rebours */}
-            <div className="mx-auto mt-8 grid max-w-md grid-cols-4 gap-2.5 sm:gap-3.5">
+            <div className="mx-auto mt-7 grid max-w-md grid-cols-4 gap-1.5 sm:mt-8 sm:gap-3.5">
               {[
                 { label: 'Jours', value: timeLeft.days },
                 { label: 'Heures', value: timeLeft.hours },
@@ -79,12 +78,12 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-[#FAF6EE]/30 bg-[#7E341A]/55 px-2 py-3 backdrop-blur-sm"
+                  className="min-w-0 overflow-hidden rounded-xl border border-[#FAF6EE]/30 bg-[#7E341A]/55 px-1 py-2.5 backdrop-blur-sm sm:px-2 sm:py-3"
                 >
-                  <div className="font-serif text-2xl font-bold text-[#FAF6EE] sm:text-3xl">
+                  <div className="font-serif text-xl font-bold text-[#FAF6EE] sm:text-3xl">
                     {String(item.value).padStart(2, '0')}
                   </div>
-                  <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FAF6EE]/80">
+                  <div className="mt-0.5 truncate text-[9px] font-semibold uppercase tracking-normal text-[#FAF6EE]/85 sm:text-[10px] sm:tracking-wider">
                     {item.label}
                   </div>
                 </div>
