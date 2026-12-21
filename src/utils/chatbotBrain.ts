@@ -34,8 +34,8 @@ export function getBotReply(input: string): string {
     return `Un parking est prévu sur place au 1990 rue de Merville, 59660 Haverskerque. Accès par l’A25, gare d’Hazebrouck (15 min) ou Lille (40 min).`;
   }
 
-  if (q.includes('hotel') || q.includes('dormir') || q.includes('hebergement')) {
-    return `Des hôtels et gîtes sont disponibles à proximité à Merville/Estaires (5–10 min), Hazebrouck (15 min) et en Flandre intérieure.`;
+  if (q.includes('hotel') || q.includes('dormir') || q.includes('hebergement') || q.includes('gite') || q.includes('airbnb')) {
+    return `Plusieurs gîtes et hôtels sont tout proches d’Haverskerque : Au vert des lys, Gîte Au Clair de la Lys, Au cœur de la lys (Merville), Gîte L’Érable (Airbnb), Les Chambres du Grand-Treille ou La Renaudière Hôtel (Isbergues). Retrouvez toutes les adresses dans Infos Pratiques !`;
   }
 
   if (q.includes('rsvp') || q.includes('repon') || q.includes('delai') || q.includes('date limite') || q.includes('quand') || q.includes('+1')) {

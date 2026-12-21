@@ -36,11 +36,13 @@ export interface ScheduleEvent {
 
 export interface Accommodation {
   name: string;
-  stars: number;
-  distance: string;
-  description: string;
-  promoCode?: string;
+  category: 'gites' | 'airbnb' | 'hotel';
+  commune: string;
+  address: string;
+  format: string;
   priceRange: string;
+  searchQuery: string;
+  bookingUrl?: string;
   tag: string;
 }
 
@@ -249,31 +251,95 @@ export const SCHEDULE_SUNDAY: ScheduleEvent[] = [
 
 export const ACCOMMODATIONS: Accommodation[] = [
   {
-    name: 'Hôtels & Chambres à Merville / Estaires',
-    stars: 3,
-    distance: '5 à 10 min en voiture',
-    description:
-      'Plusieurs adresses confortables situées tout près de La Ferme d’Hercule et de la rue de Merville.',
-    priceRange: '85€ – 130€ / nuit',
-    tag: 'Tout proche',
+    name: 'Au vert des lys',
+    category: 'gites',
+    commune: 'Haverskerque (à quelques minutes)',
+    address: '184 Rue Verte, 59660 Haverskerque',
+    format: 'Gîte, chambres d’hôtes & table d’hôtes',
+    priceRange: '~85 € – 130 € / nuit',
+    searchQuery: 'Au vert des lys Haverskerque',
+    tag: 'Gîte & Chambres',
   },
   {
-    name: 'Hôtels à Hazebrouck',
-    stars: 3,
-    distance: '15 min en voiture',
-    description:
-      'Idéal si vous arrivez en train (gare d’Hazebrouck à proximité), avec commerces et restaurants.',
-    priceRange: '90€ – 140€ / nuit',
-    tag: 'Proche gare',
+    name: 'Gîte Au Clair de la Lys',
+    category: 'gites',
+    commune: 'Haverskerque',
+    address: '164 Rue du Onze Novembre, 62350 Haverskerque',
+    format: 'Gîte indépendant (idéal familles ou groupes)',
+    priceRange: '~120 € – 220 € / nuit (location entière)',
+    searchQuery: 'Gîte Au Clair de la Lys Haverskerque',
+    tag: 'Groupes & Familles',
   },
   {
-    name: 'Gîtes & Airbnbs en Flandre Intérieure',
-    stars: 0,
-    distance: 'Moins de 15 min',
-    description:
-      'Maisons flamandes et gîtes ruraux autour d’Haverskerque, Saint-Venant et Aire-sur-la-Lys.',
-    priceRange: '80€ – 160€ / nuit',
-    tag: 'Idéal familles & amis',
+    name: 'Au cœur de la lys',
+    category: 'gites',
+    commune: 'Merville (commune voisine)',
+    address: '43 Rue de la Chapelle Guaquière, 59660 Merville',
+    format: 'Chambres d’hôtes / Gîte',
+    priceRange: '~80 € – 120 € / nuit',
+    searchQuery: 'Au cœur de la lys Merville',
+    tag: 'Commune voisine',
+  },
+  {
+    name: 'Gîte L’Érable',
+    category: 'airbnb',
+    commune: 'Haverskerque (proche Ferme d’Hercule)',
+    address: 'Communiquée lors de la réservation',
+    format: 'Meublé de tourisme (Airbnb)',
+    priceRange: '~90 € – 150 € / nuit',
+    searchQuery: 'Gîte L’Érable Haverskerque',
+    bookingUrl: 'https://www.airbnb.fr/s/Haverskerque--France/homes',
+    tag: 'Airbnb',
+  },
+  {
+    name: 'Les Chambres du Grand-Treille',
+    category: 'airbnb',
+    commune: 'Haverskerque',
+    address: 'Rue Basse, 59660 Haverskerque',
+    format: 'Chambres d’hôtes / Hébergement rural',
+    priceRange: '~85 € – 135 € / nuit',
+    searchQuery: 'Les Chambres du Grand-Treille Haverskerque',
+    tag: 'Airbnb / Booking',
+  },
+  {
+    name: 'La Renaudière Hôtel & Brasserie',
+    category: 'hotel',
+    commune: 'Isbergues (secteur élargi)',
+    address: '22 Rue de la Gare, 62330 Isbergues',
+    format: 'Hôtel et brasserie',
+    priceRange: '~70 € – 105 € / nuit',
+    searchQuery: 'La Renaudière Hôtel Isbergues',
+    tag: 'Hôtel',
+  },
+  {
+    name: 'Le Magloire',
+    category: 'hotel',
+    commune: 'Haverskerque',
+    address: '1373 Rue du Onze Novembre, 59660 Haverskerque',
+    format: 'Repère local / Restauration',
+    priceRange: 'Variable selon prestation',
+    searchQuery: 'Le Magloire Haverskerque',
+    tag: 'Adresse locale',
+  },
+  {
+    name: 'Du Pain et des Jeux',
+    category: 'hotel',
+    commune: 'Steenbecque',
+    address: '26 Place Jean Ruyssen, 59189 Steenbecque',
+    format: 'Adresse locale dans le bassin rural voisin',
+    priceRange: 'Selon prestation',
+    searchQuery: 'Du Pain et des Jeux Steenbecque',
+    tag: 'Secteur voisin',
+  },
+  {
+    name: 'Le Moole Veld',
+    category: 'hotel',
+    commune: 'Steenbecque',
+    address: '4 Rue de Saint-Omer, 59189 Steenbecque',
+    format: 'Adresse complémentaire dans le secteur',
+    priceRange: 'Selon prestation',
+    searchQuery: 'Le Moole Veld Steenbecque',
+    tag: 'Secteur voisin',
   },
 ];
 
