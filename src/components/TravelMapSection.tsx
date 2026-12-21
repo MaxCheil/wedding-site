@@ -1,0 +1,508 @@
+import React, { useMemo, useState } from 'react';
+import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import worldData from 'world-atlas/countries-50m.json';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Filter,
+  MapPin,
+  Minus,
+  Plus,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
+import { TRAVEL_DESTINATIONS, type TravelDestination } from '../data/weddingData';
+import { DestinationVisual } from './BotanicalDecor';
+
+const MAP_WIDTH = 1000;
+const MAP_HEIGHT = 540;
+
+const VISITED_ISO_SET = new Set(TRAVEL_DESTINATIONS.map((d) => d.isoNumeric));
+
+export const TravelMapSection: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<string>('corse');
+  const [yearFilter, setYearFilter] = useState<number | 'all'>('all');
+  const [zoom, setZoom] = useState<number>(1);
+  const [showFilterMenu, setShowFilterMenu] = useState(false);
+
+  const filteredDestinations = useMemo(() => {
+    if (yearFilter === 'all') return TRAVEL_DESTINATIONS;
+    return TRAVEL_DESTINATIONS.filter((d) => d.year === yearFilter);
+  }, [yearFilter]);
+
+  const activeDestination: TravelDestination = useMemo(() => {
+    return (
+      filteredDestinations.find((d) => d.id === selectedId) ??
+      filteredDestinations[0] ??
+      TRAVEL_DESTINATIONS[0]
+    );
+  }, [filteredDestinations, selectedId]);
+
+  const activeIndex = TRAVEL_DESTINATIONS.findIndex((d) => d.id === activeDestination.id);
+
+  const handleStep = (dir: -1 | 1) => {
+    const nextIdx = (activeIndex + dir + TRAVEL_DESTINATIONS.length) % TRAVEL_DESTINATIONS.length;
+    setYearFilter('all');
+    setSelectedId(TRAVEL_DESTINATIONS[nextIdx].id);
+  };
+
+  // Projection géographique réelle centrée sur l'axe Europe (Barcelone) -> Asie (Japon/Thaïlande)
+  const { countries, graticulePath, routePath, projectedPoints } = useMemo(() => {
+    const projection = geoNaturalEarth1()
+      .center([68, 32])
+      .scale(385)
+      .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 12]);
+
+    const pathGen = geoPath(projection);
+    const topology = worldData as unknown as Topology<{
+      countries: GeometryCollection;
+    }>;
+    const geoCountries = feature(topology, topology.objects.countries);
+
+    const countryPaths = geoCountries.features.map((feat, idx) => ({
+      id: String(feat.id ?? idx),
+      d: pathGen(feat) ?? '',
+    }));
+
+    const grat = pathGen(geoGraticule10()) ?? '';
+
+    const routeGeoJson: GeoJSON.LineString = {
+      type: 'LineString',
+      coordinates: TRAVEL_DESTINATIONS.map((d) => d.coordinates),
+    };
+    const route = pathGen(routeGeoJson) ?? '';
+
+    const pts = new Map<string, [number, number]>();
+    for (const dest of TRAVEL_DESTINATIONS) {
+      const xy = projection(dest.coordinates);
+      if (xy) pts.set(dest.id, xy);
+    }
+
+    return {
+      countries: countryPaths,
+      graticulePath: grat,
+      routePath: route,
+      projectedPoints: pts,
+    };
+  }, []);
+
+  const activeXY = projectedPoints.get(activeDestination.id) ?? [500, 270];
+  const popoverLeftPct = Math.min(Math.max((activeXY[0] / MAP_WIDTH) * 100, 18), 72);
+  const popoverTopPct = Math.min(Math.max((activeXY[1] / MAP_HEIGHT) * 100, 18), 74);
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      {/* En-tête éditorial */}
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#B85A3A]/20 pb-6 md:flex-row md:items-end">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B85A3A]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#934227]">
+            <Compass className="h-3.5 w-3.5" />
+            Carnet de Voyage • {TRAVEL_DESTINATIONS.length} Escales
+          </span>
+          <h1 className="mt-2 font-script text-5xl text-[#9E4424] sm:text-6xl">
+            Notre Périple à Deux
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-[#6B5649] sm:text-base">
+            De Barcelone et Londres jusqu’à la Thaïlande en passant par l’Italie, la Corse, le Japon, la Corée du Sud et Taïwan :
+            explorez notre carte géographique réelle et nos souvenirs en Polaroid.
+          </p>
+        </div>
+
+        {/* Navigation rapide par étape */}
+        <div className="flex items-center gap-2 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => handleStep(-1)}
+            aria-label="Destination précédente"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#934227] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="min-w-[96px] text-center text-xs font-semibold uppercase tracking-wider text-[#6B5649]">
+            Escale {activeIndex + 1} / {TRAVEL_DESTINATIONS.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => handleStep(1)}
+            aria-label="Destination suivante"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#934227] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Grille principale Carte (gauche) + Timeline Polaroids (droite) */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Colonne Carte Interactive */}
+        <div className="lg:col-span-7 xl:col-span-8">
+          <div className="relative overflow-hidden rounded-2xl border-2 border-[#C86D4A]/40 bg-[#F7E9DA] shadow-lg">
+            {/* Barre d'outils flottante en haut de la carte */}
+            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-wrap items-center justify-between gap-2">
+              <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 px-3 py-1.5 text-xs font-medium text-[#4A372D] shadow-sm backdrop-blur">
+                <MapPin className="h-3.5 w-3.5 text-[#B85A3A]" />
+                Cliquez sur un repère pour explorer nos souvenirs
+              </div>
+
+              <div className="pointer-events-auto relative">
+                <button
+                  type="button"
+                  onClick={() => setShowFilterMenu((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 px-3 py-1.5 text-xs font-semibold text-[#4A372D] shadow-sm backdrop-blur transition hover:border-[#B85A3A]"
+                >
+                  <Filter className="h-3.5 w-3.5 text-[#B85A3A]" />
+                  {yearFilter === 'all' ? 'Filtrer par année' : `Année : ${yearFilter}`}
+                </button>
+
+                {showFilterMenu && (
+                  <div className="absolute right-0 mt-2 w-44 rounded-xl border border-[#B85A3A]/20 bg-[#FFFDF9] p-1.5 shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setYearFilter('all');
+                        setShowFilterMenu(false);
+                      }}
+                      className={`w-full rounded-lg px-3 py-1.5 text-left text-xs font-medium transition ${
+                        yearFilter === 'all'
+                          ? 'bg-[#B85A3A] text-white'
+                          : 'text-[#4A372D] hover:bg-[#F4EAE0]'
+                      }`}
+                    >
+                      Toutes les années ({TRAVEL_DESTINATIONS.length})
+                    </button>
+                    {TRAVEL_DESTINATIONS.map((dest) => (
+                      <button
+                        key={dest.id}
+                        type="button"
+                        onClick={() => {
+                          setYearFilter(dest.year);
+                          setSelectedId(dest.id);
+                          setShowFilterMenu(false);
+                        }}
+                        className={`mt-0.5 flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-xs transition ${
+                          yearFilter === dest.year
+                            ? 'bg-[#B85A3A] text-white'
+                            : 'text-[#4A372D] hover:bg-[#F4EAE0]'
+                        }`}
+                      >
+                        <span>{dest.year}</span>
+                        <span className="truncate pl-2 opacity-80">
+                          {dest.city === 'Barcelone' || dest.city === 'Londres' ? dest.city : dest.country}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Zone SVG Cartographie Réelle Natural Earth */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8EDE1]">
+              <div
+                className="h-full w-full transition-transform duration-300 ease-out"
+                style={{
+                  transform: `scale(${zoom})`,
+                  transformOrigin: `${(activeXY[0] / MAP_WIDTH) * 100}% ${(activeXY[1] / MAP_HEIGHT) * 100}%`,
+                }}
+              >
+                <svg
+                  viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+                  className="h-full w-full select-none"
+                  role="img"
+                  aria-label="Carte géographique des voyages d'Evelyn et Julian"
+                >
+                  {/* Océans couleur parchemin doux */}
+                  <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="#F9EFE4" />
+
+                  {/* Méridiens & parallèles réels */}
+                  <path
+                    d={graticulePath}
+                    fill="none"
+                    stroke="#DFB397"
+                    strokeWidth="0.6"
+                    opacity="0.45"
+                  />
+
+                  {/* Pays réels (Natural Earth 50m) */}
+                  <g>
+                    {countries.map((country) => {
+                      const isVisited = VISITED_ISO_SET.has(country.id);
+                      const isActiveCountry = country.id === activeDestination.isoNumeric;
+                      return (
+                        <path
+                          key={country.id}
+                          d={country.d}
+                          fill={
+                            isActiveCountry
+                              ? '#D48C66'
+                              : isVisited
+                              ? '#E2AD8C'
+                              : '#EED6C2'
+                          }
+                          stroke="#B85A3A"
+                          strokeWidth={isActiveCountry ? 1.1 : 0.55}
+                          strokeOpacity={isActiveCountry ? 0.9 : 0.5}
+                          className="transition-colors duration-300"
+                        />
+                      );
+                    })}
+                  </g>
+
+                  {/* Route géodésique pointillée entre les 7 escales */}
+                  <path
+                    d={routePath}
+                    fill="none"
+                    stroke="#934227"
+                    strokeWidth="2.1"
+                    strokeDasharray="5 5"
+                    opacity="0.8"
+                  />
+
+                  {/* Étiquettes des destinations */}
+                  {TRAVEL_DESTINATIONS.map((dest) => {
+                    const xy = projectedPoints.get(dest.id);
+                    if (!xy) return null;
+                    const label =
+                      dest.city === 'Barcelone' || dest.city === 'Londres'
+                        ? dest.city
+                        : dest.country;
+                    return (
+                      <text
+                        key={`label-${dest.id}`}
+                        x={xy[0]}
+                        y={xy[1] + 18}
+                        textAnchor="middle"
+                        className="pointer-events-none fill-[#6D3520] font-serif text-[11px] font-semibold italic"
+                      >
+                        {label}
+                      </text>
+                    );
+                  })}
+
+                  {/* Marqueurs interactifs aux coordonnées GPS exactes */}
+                  {TRAVEL_DESTINATIONS.map((dest) => {
+                    const xy = projectedPoints.get(dest.id);
+                    if (!xy) return null;
+                    const isVisible = yearFilter === 'all' || dest.year === yearFilter;
+                    const isActive = dest.id === activeDestination.id;
+
+                    return (
+                      <g
+                        key={dest.id}
+                        transform={`translate(${xy[0]}, ${xy[1]})`}
+                        onClick={() => setSelectedId(dest.id)}
+                        className={`cursor-pointer transition-opacity duration-300 ${
+                          isVisible ? 'opacity-100' : 'opacity-25'
+                        }`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${dest.city}, ${dest.country} (${dest.year})`}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedId(dest.id);
+                          }
+                        }}
+                      >
+                        {isActive && (
+                          <circle r="16" fill="#B85A3A" className="animate-pulse-pin" />
+                        )}
+                        <circle
+                          r={isActive ? 9 : 6.5}
+                          fill={isActive ? '#934227' : '#B85A3A'}
+                          stroke="#FFFDF9"
+                          strokeWidth="2.2"
+                        />
+                        <circle r="2.5" fill="#FFFDF9" />
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+
+              {/* Popover Polaroid flottant sur la carte */}
+              <div
+                className="absolute z-20 w-64 -translate-x-1/2 rounded-xl border border-[#B85A3A]/30 bg-[#FFFDF9]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 sm:w-72"
+                style={{
+                  left: `${popoverLeftPct}%`,
+                  top: `${popoverTopPct}%`,
+                }}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E8D5C4]">
+                    <DestinationVisual destination={activeDestination} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#B85A3A]">
+                        {activeDestination.dateLabel}
+                      </span>
+                      <span className="rounded bg-[#F4EAE0] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B5649]">
+                        {activeDestination.stampCode}
+                      </span>
+                    </div>
+                    <h3 className="truncate font-serif text-lg font-bold text-[#2C211B]">
+                      {activeDestination.city}, {activeDestination.country}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[#6B5649]">
+                      {activeDestination.highlight}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contrôles de zoom en bas à gauche */}
+              <div className="absolute bottom-3 left-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 shadow-sm backdrop-blur">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(2.4, +(z + 0.35).toFixed(2)))}
+                  aria-label="Zoomer"
+                  className="flex h-8 w-8 items-center justify-center text-[#4A372D] transition hover:bg-[#F4EAE0]"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+                <div className="h-px bg-[#E8D5C4]" />
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(1, +(z - 0.35).toFixed(2)))}
+                  aria-label="Dézoomer"
+                  className="flex h-8 w-8 items-center justify-center text-[#4A372D] transition hover:bg-[#F4EAE0]"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                {zoom > 1 && (
+                  <>
+                    <div className="h-px bg-[#E8D5C4]" />
+                    <button
+                      type="button"
+                      onClick={() => setZoom(1)}
+                      aria-label="Réinitialiser le zoom"
+                      className="flex h-8 w-8 items-center justify-center text-[#B85A3A] transition hover:bg-[#F4EAE0]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Barre des 7 destinations cliquables sous la carte */}
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#C86D4A]/25 bg-[#FFFDF9]/90 px-4 py-3">
+              {TRAVEL_DESTINATIONS.map((dest) => {
+                const isSelected = dest.id === activeDestination.id;
+                return (
+                  <button
+                    key={dest.id}
+                    type="button"
+                    onClick={() => {
+                      setYearFilter('all');
+                      setSelectedId(dest.id);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition ${
+                      isSelected
+                        ? 'bg-[#B85A3A] text-white shadow-sm'
+                        : 'bg-[#F4EAE0] text-[#4A372D] hover:bg-[#E8D5C4]'
+                    }`}
+                  >
+                    <span>{dest.year}</span>
+                    <span>•</span>
+                    <span>{dest.city === 'Barcelone' || dest.city === 'Londres' ? dest.city : dest.country}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Détail du souvenir sélectionné */}
+          <div className="mt-6 rounded-2xl border border-[#B85A3A]/20 bg-[#FFFDF9] p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B85A3A]">
+                <Calendar className="h-4 w-4" />
+                {activeDestination.dateLabel} — {activeDestination.country}
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#C99342]/40 bg-[#C99342]/10 px-2.5 py-0.5 text-xs font-medium text-[#8C6220]">
+                <Sparkles className="h-3 w-3" />
+                {activeDestination.title}
+              </span>
+            </div>
+            <h2 className="mt-2 font-serif text-2xl font-semibold text-[#2C211B]">
+              {activeDestination.city}
+            </h2>
+            <p className="mt-2 leading-relaxed text-[#6B5649]">{activeDestination.memory}</p>
+          </div>
+        </div>
+
+        {/* Colonne Ligne du Temps Polaroid */}
+        <div className="lg:col-span-5 xl:col-span-4">
+          <div className="rounded-2xl border border-[#B85A3A]/20 bg-[#FFFDF9]/80 p-5 shadow-sm">
+            <div className="mb-5 flex items-center justify-between border-b border-[#E8D5C4] pb-3">
+              <div>
+                <h2 className="font-script text-3xl text-[#9E4424]">
+                  Notre Ligne du Temps
+                </h2>
+                <p className="text-xs text-[#6B5649]">
+                  Souvenirs &amp; tampons de voyage (2018 – 2025)
+                </p>
+              </div>
+            </div>
+
+            <div className="relative space-y-5 pl-6 before:absolute before:bottom-3 before:left-2.5 before:top-3 before:w-0.5 before:bg-[#DFB397]">
+              {TRAVEL_DESTINATIONS.map((dest) => {
+                const isActive = dest.id === activeDestination.id;
+                return (
+                  <button
+                    key={dest.id}
+                    type="button"
+                    onClick={() => {
+                      setYearFilter('all');
+                      setSelectedId(dest.id);
+                    }}
+                    className="group relative block w-full text-left"
+                  >
+                    <span
+                      className={`absolute -left-[21px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#FFFDF9] transition ${
+                        isActive
+                          ? 'scale-125 bg-[#934227] ring-4 ring-[#B85A3A]/25'
+                          : 'bg-[#DFB397] group-hover:bg-[#B85A3A]'
+                      }`}
+                    />
+
+                    <div
+                      className={`polaroid-card relative flex items-center gap-3.5 rounded-xl p-2.5 ${
+                        isActive ? 'ring-2 ring-[#B85A3A]' : ''
+                      }`}
+                      style={{ transform: `rotate(${dest.rotation * 0.5}deg)` }}
+                    >
+                      <span className="absolute -top-2 left-1/2 h-3.5 w-10 -translate-x-1/2 rotate-1 bg-[#E8D5C4]/80" />
+
+                      <div className="h-20 w-24 shrink-0 overflow-hidden rounded-md border border-[#E8D5C4]">
+                        <DestinationVisual destination={dest} />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#B85A3A]">{dest.year}</span>
+                          <span className="rounded border border-dashed border-[#B85A3A]/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#934227]">
+                            {dest.stampCode}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 truncate font-serif text-lg font-semibold text-[#2C211B]">
+                          {dest.city}
+                        </p>
+                        <p className="truncate text-xs text-[#6B5649]">{dest.country}</p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

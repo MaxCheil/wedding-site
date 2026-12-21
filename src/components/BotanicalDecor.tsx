@@ -1,0 +1,313 @@
+import React, { useState } from 'react';
+import type { TravelDestination } from '../data/weddingData';
+
+export const DestinationVisual: React.FC<{ destination: TravelDestination }> = ({ destination }) => {
+  const [imgError, setImgError] = useState(false);
+
+  if (destination.photoUrl && !imgError) {
+    return (
+      <img
+        src={destination.photoUrl}
+        alt={`${destination.city}, ${destination.country}`}
+        loading="lazy"
+        onError={() => setImgError(true)}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+
+  return <DestinationArtwork destination={destination} />;
+};
+
+export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({
+  light = false,
+  className = '',
+}) => {
+  const stroke = light ? '#FAF6EE' : '#9E4424';
+  const fillText = light ? '#FAF6EE' : '#4A2B1D';
+
+  return (
+    <svg
+      viewBox="0 0 140 120"
+      fill="none"
+      aria-label="Monogramme C | M"
+      className={className}
+    >
+      {/* Ligne centrale verticale */}
+      <line x1="70" y1="12" x2="70" y2="108" stroke={stroke} strokeWidth="1.2" opacity="0.85" />
+      {/* 4 feuilles fines autour du trait central */}
+      <path d="M58 26 C46 18, 42 8, 52 8 C60 8, 64 18, 58 26 Z" stroke={stroke} strokeWidth="1.1" />
+      <path d="M48 10 L58 26" stroke={stroke} strokeWidth="0.9" />
+      <path d="M82 26 C94 18, 98 8, 88 8 C80 8, 76 18, 82 26 Z" stroke={stroke} strokeWidth="1.1" />
+      <path d="M92 10 L82 26" stroke={stroke} strokeWidth="0.9" />
+
+      <path d="M58 94 C46 102, 42 112, 52 112 C60 112, 64 102, 58 94 Z" stroke={stroke} strokeWidth="1.1" />
+      <path d="M48 110 L58 94" stroke={stroke} strokeWidth="0.9" />
+      <path d="M82 94 C94 102, 98 112, 88 112 C80 112, 76 102, 82 94 Z" stroke={stroke} strokeWidth="1.1" />
+      <path d="M92 110 L82 94" stroke={stroke} strokeWidth="0.9" />
+
+      <text
+        x="38"
+        y="71"
+        textAnchor="middle"
+        fill={fillText}
+        className="font-serif text-[36px] font-medium"
+      >
+        C
+      </text>
+      <text
+        x="102"
+        y="71"
+        textAnchor="middle"
+        fill={fillText}
+        className="font-serif text-[36px] font-medium"
+      >
+        M
+      </text>
+    </svg>
+  );
+};
+
+export const BotanicalDivider: React.FC<{ light?: boolean; className?: string }> = ({
+  light = false,
+  className = '',
+}) => {
+  const stroke = light ? '#FAF6EE' : '#9E4424';
+  return (
+    <svg viewBox="0 0 180 28" fill="none" aria-hidden="true" className={className}>
+      <line x1="20" y1="14" x2="160" y2="14" stroke={stroke} strokeWidth="1" opacity="0.7" />
+      {[50, 70, 90, 110, 130].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 14 C${x - 4} 6, ${x - 10} 5, ${x - 12} 9 C${x - 9} 13, ${x - 3} 14, ${x} 14 Z`} stroke={stroke} strokeWidth="1" />
+          <path d={`M${x} 14 C${x - 4} 22, ${x - 10} 23, ${x - 12} 19 C${x - 9} 15, ${x - 3} 14, ${x} 14 Z`} stroke={stroke} strokeWidth="1" />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+export const BotanicalCorner: React.FC<{ side?: 'left' | 'right'; className?: string }> = ({
+  side = 'left',
+  className = '',
+}) => {
+  return (
+    <svg
+      viewBox="0 0 260 220"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${side === 'right' ? '-scale-x-100' : ''} ${className}`}
+    >
+      {/* Feuilles d'automne et sauge en arrière-plan */}
+      <path
+        d="M12 12 C45 35, 85 45, 130 30 C105 55, 75 72, 22 65 Z"
+        fill="#D99B72"
+        opacity="0.45"
+      />
+      <path
+        d="M25 65 C60 85, 105 88, 152 60 C125 96, 85 112, 30 98 Z"
+        fill="#5E715B"
+        opacity="0.35"
+      />
+      {/* Feuille d'érable terracotta */}
+      <path
+        d="M88 92 L102 74 L112 86 L128 72 L122 92 L138 102 L116 106 L118 124 L102 110 L86 118 L94 102 Z"
+        fill="#B85A3A"
+        opacity="0.82"
+      />
+      {/* Tiges eucalyptus */}
+      <path d="M5 10 Q90 60 190 45" stroke="#5E715B" strokeWidth="1.8" opacity="0.65" />
+      <ellipse cx="122" cy="48" rx="11" ry="6" transform="rotate(-20 122 48)" fill="#7A8F76" opacity="0.7" />
+      <ellipse cx="148" cy="46" rx="10" ry="5.5" transform="rotate(15 148 46)" fill="#5E715B" opacity="0.65" />
+      <ellipse cx="174" cy="44" rx="9" ry="5" transform="rotate(-10 174 44)" fill="#7A8F76" opacity="0.55" />
+      <ellipse cx="136" cy="60" rx="9" ry="5" transform="rotate(28 136 60)" fill="#C99342" opacity="0.5" />
+
+      {/* Rose terracotta principale */}
+      <g transform="translate(46, 56)">
+        <circle cx="0" cy="0" r="32" fill="#C86D4A" />
+        <circle cx="-4" cy="-3" r="24" fill="#B85A3A" />
+        <path
+          d="M-16 -6 C-12 -18, 12 -18, 16 -4 C18 10, 4 18, -8 14 C-18 10, -20 -2, -10 -10 C-2 -14, 10 -8, 8 2 C6 10, -4 10, -6 4"
+          stroke="#F6DFCE"
+          strokeWidth="2"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.8"
+        />
+      </g>
+
+      {/* Rose blush secondaire */}
+      <g transform="translate(26, 114)">
+        <circle cx="0" cy="0" r="21" fill="#E6B8AF" />
+        <circle cx="2" cy="-2" r="14" fill="#D99B8C" />
+        <path
+          d="M-8 -3 C-5 -10, 7 -10, 9 -2 C10 6, 1 10, -5 7"
+          stroke="#FFFDF9"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.8"
+        />
+      </g>
+
+      {/* Chardon bleu nuit (clin d'oeil à la palette du mariage) */}
+      <g transform="translate(94, 42)">
+        <circle cx="0" cy="0" r="16" fill="#1E334B" opacity="0.9" />
+        <circle cx="-3" cy="-2" r="10" fill="#3B5B7E" opacity="0.85" />
+        <path
+          d="M-14 -8 L-19 -14 M0 -16 L0 -23 M14 -8 L20 -13 M15 8 L21 11 M-15 8 L-21 12"
+          stroke="#1E334B"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+      </g>
+
+      {/* Petites baies ocre / automne */}
+      <circle cx="62" cy="118" r="4.5" fill="#C99342" opacity="0.85" />
+      <circle cx="72" cy="130" r="3.5" fill="#B85A3A" opacity="0.75" />
+      <circle cx="52" cy="134" r="3" fill="#C99342" opacity="0.7" />
+      <path d="M18 135 Q25 168 12 196" stroke="#5E715B" strokeWidth="1.5" opacity="0.5" />
+      <ellipse cx="22" cy="162" rx="7" ry="4" transform="rotate(-35 22 162)" fill="#7A8F76" opacity="0.6" />
+      <ellipse cx="14" cy="180" rx="6" ry="3.5" transform="rotate(20 14 180)" fill="#D99B72" opacity="0.6" />
+    </svg>
+  );
+};
+
+export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = ({ destination }) => {
+  const { sceneType, palette } = destination;
+
+  return (
+    <svg viewBox="0 0 240 165" className="h-full w-full object-cover" aria-hidden="true">
+      <defs>
+        <linearGradient id={`sky-${destination.id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={palette.sky} />
+          <stop offset="100%" stopColor="#FAF5EE" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="165" fill={`url(#sky-${destination.id})`} />
+      {/* Soleil doux d'automne */}
+      <circle cx="186" cy="42" r="20" fill={palette.detail} opacity="0.28" />
+
+      {sceneType === 'barcelona' && (
+        <>
+          <path d="M0 132 Q60 118 130 128 T240 122 L240 165 L0 165 Z" fill="#1E334B" opacity="0.22" />
+          {/* Tours Sagrada */}
+          <path d="M72 128 L78 52 L84 128 Z" fill={palette.accent} opacity="0.88" />
+          <path d="M92 128 L99 36 L106 128 Z" fill={palette.accent} />
+          <path d="M114 128 L120 48 L126 128 Z" fill={palette.accent} opacity="0.9" />
+          <path d="M134 128 L139 62 L144 128 Z" fill={palette.accent} opacity="0.8" />
+          <rect x="66" y="122" width="84" height="43" fill="#934227" opacity="0.85" />
+          <circle cx="99" cy="34" r="3" fill="#C99342" />
+        </>
+      )}
+
+      {sceneType === 'italy' && (
+        <>
+          {/* Collines toscanes */}
+          <path d="M0 120 Q70 95 150 118 T240 110 L240 165 L0 165 Z" fill="#5E715B" opacity="0.35" />
+          {/* Coupole de Florence */}
+          <path d="M88 118 C88 76, 152 76, 152 118 Z" fill={palette.accent} />
+          <rect x="116" y="64" width="8" height="14" fill="#FFFDF9" />
+          <polygon points="115,64 125,64 120,54" fill="#C99342" />
+          <rect x="78" y="118" width="84" height="47" fill="#E8D5C4" stroke={palette.accent} strokeWidth="1.5" />
+          {/* Cyprès */}
+          <ellipse cx="42" cy="112" rx="6" ry="26" fill="#5E715B" />
+          <ellipse cx="56" cy="118" rx="5" ry="20" fill="#4B5D48" />
+        </>
+      )}
+
+      {sceneType === 'london' && (
+        <>
+          {/* Tamise */}
+          <rect x="0" y="128" width="240" height="37" fill="#1E334B" opacity="0.55" />
+          {/* Big Ben */}
+          <rect x="74" y="54" width="22" height="76" fill="#C99342" opacity="0.85" />
+          <polygon points="72,54 85,30 98,54" fill="#1E334B" />
+          <circle cx="85" cy="68" r="6" fill="#FFFDF9" />
+          {/* Grande roue London Eye stylisée */}
+          <circle cx="164" cy="96" r="28" fill="none" stroke="#B85A3A" strokeWidth="2.5" opacity="0.85" />
+          <circle cx="164" cy="96" r="4" fill="#B85A3A" />
+          {/* Bus rouge terracotta */}
+          <rect x="112" y="112" width="32" height="16" rx="3" fill="#B85A3A" />
+          <rect x="116" y="115" width="8" height="5" fill="#FAF5EE" />
+          <rect x="128" y="115" width="10" height="5" fill="#FAF5EE" />
+        </>
+      )}
+
+      {sceneType === 'corsica' && (
+        <>
+          {/* Mer Méditerranée */}
+          <rect x="0" y="118" width="240" height="47" fill="#1E334B" opacity="0.72" />
+          <path d="M20 132 Q60 128 100 134" stroke="#FAF5EE" strokeWidth="1.5" opacity="0.45" fill="none" />
+          <path d="M130 144 Q175 139 215 145" stroke="#FAF5EE" strokeWidth="1.5" opacity="0.35" fill="none" />
+          {/* Falaises de Bonifacio */}
+          <path d="M0 78 L112 82 L138 122 L0 122 Z" fill="#F4EAE0" />
+          <path d="M15 84 L110 86 L122 122 L0 122 Z" fill="#DFC5B0" opacity="0.65" />
+          <rect x="28" y="64" width="24" height="15" fill={palette.accent} />
+          <rect x="56" y="68" width="18" height="12" fill="#C99342" />
+        </>
+      )}
+
+      {sceneType === 'japan' && (
+        <>
+          {/* Mont Fuji */}
+          <path d="M110 124 L172 56 L234 124 Z" fill="#1E334B" opacity="0.3" />
+          <path d="M156 74 L172 56 L188 74 L178 70 L172 75 L165 70 Z" fill="#FFFDF9" opacity="0.88" />
+          {/* Torii vermillon */}
+          <rect x="54" y="84" width="76" height="7" rx="3" fill={palette.accent} />
+          <rect x="62" y="96" width="60" height="5" fill={palette.accent} />
+          <rect x="68" y="88" width="7" height="52" fill={palette.accent} />
+          <rect x="109" y="88" width="7" height="52" fill={palette.accent} />
+          <rect x="0" y="136" width="240" height="29" fill="#934227" opacity="0.22" />
+          {/* Feuilles d'érable */}
+          <circle cx="32" cy="46" r="14" fill="#B85A3A" opacity="0.7" />
+          <circle cx="48" cy="36" r="10" fill="#C99342" opacity="0.7" />
+        </>
+      )}
+
+      {sceneType === 'korea' && (
+        <>
+          <path d="M0 130 Q120 108 240 130 L240 165 L0 165 Z" fill="#5E715B" opacity="0.25" />
+          {/* Toits de palais coréen */}
+          <path d="M46 102 Q120 82 194 102 L182 114 L58 114 Z" fill="#1E334B" />
+          <path d="M62 84 Q120 68 178 84 L168 94 L72 94 Z" fill="#1E334B" opacity="0.9" />
+          <rect x="68" y="114" width="104" height="32" fill="#B85A3A" />
+          <rect x="106" y="122" width="28" height="24" fill="#FAF5EE" opacity="0.85" />
+        </>
+      )}
+
+      {sceneType === 'taiwan' && (
+        <>
+          {/* Montagnes brumeuses */}
+          <path d="M0 110 Q60 66 130 98 T240 84 L240 165 L0 165 Z" fill="#5E715B" opacity="0.28" />
+          {/* Maisons en escalier de Jiufen & lanternes rouges */}
+          <rect x="44" y="106" width="60" height="40" fill="#4A372D" opacity="0.85" />
+          <rect x="116" y="92" width="70" height="54" fill="#2C211B" opacity="0.8" />
+          <line x1="36" y1="68" x2="204" y2="76" stroke="#2C211B" strokeWidth="1.2" opacity="0.6" />
+          <ellipse cx="64" cy="78" rx="7" ry="10" fill="#B85A3A" />
+          <ellipse cx="96" cy="80" rx="7" ry="10" fill="#C99342" />
+          <ellipse cx="130" cy="82" rx="7" ry="10" fill="#B85A3A" />
+          <ellipse cx="166" cy="84" rx="7" ry="10" fill="#B85A3A" />
+        </>
+      )}
+
+      {sceneType === 'thailand' && (
+        <>
+          <path d="M0 124 Q85 104 160 120 T240 112 L240 165 L0 165 Z" fill="#5E715B" opacity="0.35" />
+          {/* Temple Lanna doré */}
+          <polygon points="150,126 172,70 194,126" fill="#C99342" />
+          <polygon points="158,126 172,86 186,126" fill="#B85A3A" />
+          <rect x="142" y="126" width="60" height="22" fill="#E8D5C4" />
+          {/* Silhouette éléphant */}
+          <g transform="translate(52, 108)" fill="#6B5649">
+            <ellipse cx="26" cy="18" rx="22" ry="15" />
+            <circle cx="48" cy="14" r="10" />
+            <path d="M56 16 Q64 26 57 34" stroke="#6B5649" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+            <rect x="12" y="26" width="7" height="14" rx="2" />
+            <rect x="34" y="26" width="7" height="14" rx="2" />
+          </g>
+        </>
+      )}
+    </svg>
+  );
+};
