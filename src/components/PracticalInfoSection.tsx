@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import {
   ACCOMMODATIONS,
-  DRESS_CODE_SWATCHES,
   FAQ_ITEMS,
   WEDDING_CONFIG,
 } from '../data/weddingData';
@@ -174,31 +173,11 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
             </button>
           </div>
 
-          {/* Colonne 3 : Détails & Dress Code + FAQ */}
+          {/* Colonne 3 : Questions Fréquentes (FAQ) */}
           <div className="fairepart-ivory flex flex-col rounded-2xl p-6">
             <h2 className="font-serif text-2xl font-semibold text-[#9E4424]">
-              Détails &amp; Palette
+              Questions Fréquentes
             </h2>
-
-            <div className="mt-4 rounded-xl border border-[#E6D9C7] bg-[#F4EDE2]/60 p-4">
-              <div className="text-sm font-bold text-[#4A2B1D]">Tenue de Fête • Terracotta &amp; Lin</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#785545]">
-                Inspirez-vous des couleurs de notre faire-part : terracotta, sienne brûlée, cuivre doux, lin ivoire et tons chauds.
-              </p>
-
-              <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-                {DRESS_CODE_SWATCHES.map((swatch) => (
-                  <div key={swatch.name} className="group flex flex-col items-center gap-1">
-                    <span
-                      className="h-8 w-8 rounded-full border-2 border-[#FAF6EE] shadow-sm ring-1 ring-[#4A2B1D]/15 transition group-hover:scale-110"
-                      style={{ backgroundColor: swatch.hex }}
-                      title={swatch.name}
-                    />
-                    <span className="text-[10px] font-medium text-[#785545]">{swatch.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
 
             {/* Accordéon FAQ */}
             <div className="mt-4 space-y-2.5">

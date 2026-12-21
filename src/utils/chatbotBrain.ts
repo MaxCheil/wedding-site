@@ -9,7 +9,7 @@ export interface ChatMessage {
 export const QUICK_CHAT_PROMPTS = [
   'Où se déroule le mariage ?',
   'Quel est le programme ?',
-  'Quel est le dress code ?',
+  'Où dormir ?',
   'Où se garer ?',
   'Date limite RSVP ?',
   'Vos voyages ?',
@@ -27,7 +27,7 @@ export function getBotReply(input: string): string {
   }
 
   if (q.includes('dress') || q.includes('tenue') || q.includes('couleur') || q.includes('habill')) {
-    return `Le thème est inspiré de notre faire-part : terracotta, sienne brûlée, cuivre doux, lin ivoire et tons chauds.`;
+    return `Aucune couleur imposée : venez simplement dans une tenue de fête dans laquelle vous vous sentez bien !`;
   }
 
   if (q.includes('garer') || q.includes('parking') || q.includes('transport') || q.includes('voiture') || q.includes('train') || q.includes('avion')) {

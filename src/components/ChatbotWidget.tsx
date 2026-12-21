@@ -12,7 +12,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
     {
       id: 'welcome',
       sender: 'bot',
-      text: 'Bonjour ! Je suis l’assistant du mariage de Camille & Maxence. Posez-moi une question sur le lieu, les horaires, le dress code ou les hébergements.',
+      text: 'Bonjour ! Je suis l’assistant du mariage de Camille & Maxence. Posez-moi une question sur le lieu, les horaires ou les hébergements.',
     },
   ]);
   const [input, setInput] = useState('');

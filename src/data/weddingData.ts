@@ -277,15 +277,6 @@ export const ACCOMMODATIONS: Accommodation[] = [
   },
 ];
 
-export const DRESS_CODE_SWATCHES = [
-  { name: 'Terracotta', hex: '#9E4424' },
-  { name: 'Sienne Brûlée', hex: '#7E341A' },
-  { name: 'Cuivre Doux', hex: '#C66D49' },
-  { name: 'Lin Ivoire', hex: '#FAF6EE' },
-  { name: 'Sable Chaud', hex: '#D8C3AE' },
-  { name: 'Brun Encre', hex: '#4A2B1D' },
-];
-
 export const FAQ_ITEMS = [
   {
     question: 'Où se garer le jour J ?',
