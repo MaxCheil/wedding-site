@@ -13,10 +13,10 @@ export interface TravelDestination {
   /** Code ISO numérique Natural Earth pour surligner le pays sur la carte */
   isoNumeric: string;
   /**
-   * Chemin vers votre vraie photo (ex: '/photos/italie.jpg' dans public/photos/).
+   * Chemins vers vos vraies photos (ex: ['/photos/italie-1.jpg', '/photos/italie-2.jpg']).
    * Laissez undefined pour afficher l'illustration en attendant vos photos.
    */
-  photoUrl?: string;
+  photos?: string[];
   rotation: number;
   palette: {
     sky: string;
@@ -146,6 +146,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     stampCode: 'LON • UK',
     coordinates: [-0.1276, 51.5072],
     isoNumeric: '826',
+    photos: ['/photos/londres-1.jpg'],
     rotation: -1.8,
     palette: { sky: '#EBD8C8', accent: '#1E334B', detail: '#B85A3A' },
     sceneType: 'london',
@@ -163,6 +164,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     stampCode: 'KOREA • SEL',
     coordinates: [126.978, 37.5665],
     isoNumeric: '410',
+    photos: ['/photos/coree-1.jpg', '/photos/coree-2.jpg'],
     rotation: 2,
     palette: { sky: '#EAD4C3', accent: '#1E334B', detail: '#C99342' },
     sceneType: 'korea',
@@ -180,6 +182,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     stampCode: 'CORSE • 2A',
     coordinates: [9.1594, 41.3872],
     isoNumeric: '250',
+    photos: ['/photos/corse-1.jpg'],
     rotation: -2,
     palette: { sky: '#DFC5B0', accent: '#1E334B', detail: '#C86D4A' },
     sceneType: 'corsica',
@@ -214,6 +217,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     stampCode: 'ITALIA • 25',
     coordinates: [12.4964, 41.9028],
     isoNumeric: '380',
+    photos: ['/photos/italie-1.jpg', '/photos/italie-2.jpg'],
     rotation: -2,
     palette: { sky: '#F6DEC8', accent: '#934227', detail: '#5E715B' },
     sceneType: 'italy',

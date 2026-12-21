@@ -1,22 +1,89 @@
 import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { TravelDestination } from '../data/weddingData';
 
-export const DestinationVisual: React.FC<{ destination: TravelDestination }> = ({ destination }) => {
-  const [imgError, setImgError] = useState(false);
+export const DestinationVisual: React.FC<{
+  destination: TravelDestination;
+  interactive?: boolean;
+}> = ({ destination, interactive = false }) => {
+  const photos = destination.photos ?? [];
+  const [photoIdx, setPhotoIdx] = useState(0);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
-  if (destination.photoUrl && !imgError) {
-    return (
-      <img
-        src={destination.photoUrl}
-        alt={`${destination.city}, ${destination.country}`}
-        loading="lazy"
-        onError={() => setImgError(true)}
-        className="h-full w-full object-cover"
-      />
-    );
+  // Réinitialise l'index si la destination change
+  const safeIdx = photoIdx < photos.length ? photoIdx : 0;
+  const currentSrc = photos[safeIdx];
+  const hasValidPhoto = Boolean(currentSrc && !failedUrls[currentSrc]);
+
+  if (!hasValidPhoto) {
+    return <DestinationArtwork destination={destination} />;
   }
 
-  return <DestinationArtwork destination={destination} />;
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setPhotoIdx((i) => (i - 1 + photos.length) % photos.length);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setPhotoIdx((i) => (i + 1) % photos.length);
+  };
+
+  return (
+    <div className="relative h-full w-full select-none overflow-hidden bg-[#F4EDE2]">
+      <img
+        src={currentSrc}
+        alt={`${destination.city}, ${destination.country} — photo ${safeIdx + 1}`}
+        loading="lazy"
+        onError={() => setFailedUrls((prev) => ({ ...prev, [currentSrc]: true }))}
+        className="h-full w-full object-cover transition-opacity duration-300"
+      />
+
+      {photos.length > 1 && !interactive && (
+        <span className="absolute bottom-1.5 right-1.5 rounded-full bg-[#4A2B1D]/75 px-1.5 py-0.5 text-[9px] font-semibold text-[#FAF6EE] backdrop-blur-sm">
+          {safeIdx + 1}/{photos.length}
+        </span>
+      )}
+
+      {photos.length > 1 && interactive && (
+        <>
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Photo précédente"
+            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#9E4424] shadow-md backdrop-blur-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Photo suivante"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#9E4424] shadow-md backdrop-blur-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#4A2B1D]/60 px-2.5 py-1 backdrop-blur-sm">
+            {photos.map((url, idx) => (
+              <button
+                key={url}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setPhotoIdx(idx);
+                }}
+                aria-label={`Afficher photo ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  idx === safeIdx ? 'w-4 bg-[#FAF6EE]' : 'w-2 bg-[#FAF6EE]/50 hover:bg-[#FAF6EE]/80'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
 };
 
 export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({

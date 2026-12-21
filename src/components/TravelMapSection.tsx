@@ -537,8 +537,8 @@ export const TravelMapSection: React.FC = () => {
             {/* Card souvenir dédiée sur mobile (sous la carte pour ne rien écraser) */}
             <div className="border-t border-[#9E4424]/20 bg-[#FAF6EE] p-3.5 md:hidden">
               <div className="flex items-center gap-3.5">
-                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E6D9C7] shadow-sm">
-                  <DestinationVisual destination={activeDestination} />
+                <div className="h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-[#E6D9C7] shadow-sm">
+                  <DestinationVisual key={`mob-${activeDestination.id}`} destination={activeDestination} interactive />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1">
@@ -590,22 +590,33 @@ export const TravelMapSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Détail du souvenir sélectionné */}
-          <div className="mt-6 rounded-2xl border border-[#B85A3A]/20 bg-[#FFFDF9] p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B85A3A]">
-                <Calendar className="h-4 w-4" />
-                {activeDestination.dateLabel} — {activeDestination.country}
+          {/* Détail du souvenir sélectionné avec Carousel photo interactif */}
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[#9E4424]/20 bg-[#FAF6EE] shadow-sm">
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              <div className="aspect-[4/3] w-full md:col-span-5 md:aspect-auto md:min-h-[240px]">
+                <DestinationVisual
+                  key={activeDestination.id}
+                  destination={activeDestination}
+                  interactive
+                />
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#C99342]/40 bg-[#C99342]/10 px-2.5 py-0.5 text-xs font-medium text-[#8C6220]">
-                <Sparkles className="h-3 w-3" />
-                {activeDestination.title}
-              </span>
+              <div className="p-6 md:col-span-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E4424]">
+                    <Calendar className="h-4 w-4" />
+                    {activeDestination.dateLabel} — {activeDestination.country}
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#C66D49]/40 bg-[#9E4424]/10 px-2.5 py-0.5 text-xs font-medium text-[#7E341A]">
+                    <Sparkles className="h-3 w-3" />
+                    {activeDestination.title}
+                  </span>
+                </div>
+                <h2 className="mt-2 font-serif text-3xl font-semibold text-[#4A2B1D]">
+                  {activeDestination.city}
+                </h2>
+                <p className="mt-2 leading-relaxed text-[#785545]">{activeDestination.memory}</p>
+              </div>
             </div>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-[#2C211B]">
-              {activeDestination.city}
-            </h2>
-            <p className="mt-2 leading-relaxed text-[#6B5649]">{activeDestination.memory}</p>
           </div>
         </div>
 
