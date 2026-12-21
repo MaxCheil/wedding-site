@@ -91,8 +91,8 @@ export const TravelMapSection: React.FC = () => {
   }, []);
 
   const activeXY = projectedPoints.get(activeDestination.id) ?? [500, 270];
-  const popoverLeftPct = Math.min(Math.max((activeXY[0] / MAP_WIDTH) * 100, 18), 72);
-  const popoverTopPct = Math.min(Math.max((activeXY[1] / MAP_HEIGHT) * 100, 18), 74);
+  const popoverLeftPct = Math.min(Math.max((activeXY[0] / MAP_WIDTH) * 100, 22), 76);
+  const popoverTopPct = Math.min(Math.max((activeXY[1] / MAP_HEIGHT) * 100, 18), 64);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -143,9 +143,10 @@ export const TravelMapSection: React.FC = () => {
           <div className="relative overflow-hidden rounded-2xl border-2 border-[#C86D4A]/40 bg-[#F7E9DA] shadow-lg">
             {/* Barre d'outils flottante en haut de la carte */}
             <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-wrap items-center justify-between gap-2">
-              <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 px-3 py-1.5 text-xs font-medium text-[#4A372D] shadow-sm backdrop-blur">
-                <MapPin className="h-3.5 w-3.5 text-[#B85A3A]" />
-                Cliquez sur un repère pour explorer nos souvenirs
+              <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 px-2.5 py-1.5 text-[11px] font-medium text-[#4A372D] shadow-sm backdrop-blur sm:px-3 sm:text-xs">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#B85A3A]" />
+                <span className="sm:hidden">Touchez un repère</span>
+                <span className="hidden sm:inline">Cliquez sur un repère pour explorer nos souvenirs</span>
               </div>
 
               <div className="pointer-events-auto relative">
@@ -201,7 +202,7 @@ export const TravelMapSection: React.FC = () => {
             </div>
 
             {/* Zone SVG Cartographie Réelle Natural Earth */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8EDE1]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F8EDE1] sm:aspect-[16/10]">
               <div
                 className="h-full w-full transition-transform duration-300 ease-out"
                 style={{
@@ -213,7 +214,7 @@ export const TravelMapSection: React.FC = () => {
                   viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
                   className="h-full w-full select-none"
                   role="img"
-                  aria-label="Carte géographique des voyages d'Evelyn et Julian"
+                  aria-label="Carte géographique des voyages de Camille et Maxence"
                 >
                   {/* Océans couleur parchemin doux */}
                   <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="#F9EFE4" />
@@ -324,31 +325,31 @@ export const TravelMapSection: React.FC = () => {
                 </svg>
               </div>
 
-              {/* Popover Polaroid flottant sur la carte */}
+              {/* Popover Polaroid flottant sur la carte (Desktop & Tablette uniquement) */}
               <div
-                className="absolute z-20 w-64 -translate-x-1/2 rounded-xl border border-[#B85A3A]/30 bg-[#FFFDF9]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 sm:w-72"
+                className="absolute z-20 hidden w-72 -translate-x-1/2 rounded-xl border border-[#9E4424]/30 bg-[#FAF6EE]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 md:block"
                 style={{
                   left: `${popoverLeftPct}%`,
                   top: `${popoverTopPct}%`,
                 }}
               >
                 <div className="flex items-start gap-3">
-                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E8D5C4]">
+                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E6D9C7]">
                     <DestinationVisual destination={activeDestination} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#B85A3A]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
                         {activeDestination.dateLabel}
                       </span>
-                      <span className="rounded bg-[#F4EAE0] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B5649]">
+                      <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 text-[10px] font-semibold text-[#785545]">
                         {activeDestination.stampCode}
                       </span>
                     </div>
-                    <h3 className="truncate font-serif text-lg font-bold text-[#2C211B]">
+                    <h3 className="truncate font-serif text-lg font-bold text-[#4A2B1D]">
                       {activeDestination.city}, {activeDestination.country}
                     </h3>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-[#6B5649]">
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[#785545]">
                       {activeDestination.highlight}
                     </p>
                   </div>
@@ -390,7 +391,32 @@ export const TravelMapSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Barre des 7 destinations cliquables sous la carte */}
+            {/* Card souvenir dédiée sur mobile (sous la carte pour ne rien écraser) */}
+            <div className="border-t border-[#9E4424]/20 bg-[#FAF6EE] p-3.5 md:hidden">
+              <div className="flex items-center gap-3.5">
+                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E6D9C7] shadow-sm">
+                  <DestinationVisual destination={activeDestination} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
+                      {activeDestination.dateLabel}
+                    </span>
+                    <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#785545]">
+                      {activeDestination.stampCode}
+                    </span>
+                  </div>
+                  <h3 className="mt-0.5 font-serif text-lg font-bold leading-snug text-[#4A2B1D]">
+                    {activeDestination.city}, {activeDestination.country}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#785545]">
+                    {activeDestination.highlight}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Barre des destinations cliquables sous la carte */}
             <div className="flex flex-wrap items-center gap-2 border-t border-[#C86D4A]/25 bg-[#FFFDF9]/90 px-4 py-3">
               {TRAVEL_DESTINATIONS.map((dest) => {
                 const isSelected = dest.id === activeDestination.id;
