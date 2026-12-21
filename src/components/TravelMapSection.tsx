@@ -14,6 +14,7 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { TRAVEL_DESTINATIONS, type TravelDestination } from '../data/weddingData';
 import { DestinationVisual } from './BotanicalDecor';
@@ -30,6 +31,7 @@ export const TravelMapSection: React.FC = () => {
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [showFilterMenu, setShowFilterMenu] = useState(false);
+  const [showPopover, setShowPopover] = useState(true);
 
   const mapViewportRef = useRef<HTMLDivElement | null>(null);
   const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
@@ -142,6 +144,7 @@ export const TravelMapSection: React.FC = () => {
     const nextIdx = (activeIndex + dir + TRAVEL_DESTINATIONS.length) % TRAVEL_DESTINATIONS.length;
     setYearFilter('all');
     setSelectedId(TRAVEL_DESTINATIONS[nextIdx].id);
+    setShowPopover(true);
   };
 
   // Projection géographique réelle centrée sur l'axe Paris/Europe -> Asie
@@ -416,7 +419,10 @@ export const TravelMapSection: React.FC = () => {
                       <g
                         key={dest.id}
                         transform={`translate(${xy[0]}, ${xy[1]})`}
-                        onClick={() => setSelectedId(dest.id)}
+                        onClick={() => {
+                          setSelectedId(dest.id);
+                          setShowPopover(true);
+                        }}
                         className={`cursor-pointer transition-opacity duration-300 ${
                           isVisible ? 'opacity-100' : 'opacity-25'
                         }`}
@@ -446,36 +452,46 @@ export const TravelMapSection: React.FC = () => {
                 </svg>
               </div>
 
-              {/* Popover Polaroid flottant sur la carte (Desktop & Tablette uniquement) */}
-              <div
-                className="absolute z-20 hidden w-72 -translate-x-1/2 rounded-xl border border-[#9E4424]/30 bg-[#FAF6EE]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 md:block"
-                style={{
-                  left: `${popoverLeftPct}%`,
-                  top: `${popoverTopPct}%`,
-                }}
-              >
-                <div className="flex items-start gap-3">
-                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E6D9C7]">
-                    <DestinationVisual destination={activeDestination} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
-                        {activeDestination.dateLabel}
-                      </span>
-                      <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 text-[10px] font-semibold text-[#785545]">
-                        {activeDestination.stampCode}
-                      </span>
+              {/* Popover Polaroid flottant sur la carte (Desktop & Tablette uniquement, fermable) */}
+              {showPopover && (
+                <div
+                  className="absolute z-20 hidden w-72 -translate-x-1/2 rounded-xl border border-[#9E4424]/30 bg-[#FAF6EE]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 md:block"
+                  style={{
+                    left: `${popoverLeftPct}%`,
+                    top: `${popoverTopPct}%`,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setShowPopover(false)}
+                    aria-label="Masquer l'étiquette"
+                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#9E4424]/30 bg-[#FAF6EE] text-[#785545] shadow-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                  <div className="flex items-start gap-3">
+                    <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-[#E6D9C7]">
+                      <DestinationVisual destination={activeDestination} />
                     </div>
-                    <h3 className="truncate font-serif text-lg font-bold text-[#4A2B1D]">
-                      {activeDestination.city}, {activeDestination.country}
-                    </h3>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-[#785545]">
-                      {activeDestination.highlight}
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
+                          {activeDestination.dateLabel}
+                        </span>
+                        <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 text-[10px] font-semibold text-[#785545]">
+                          {activeDestination.stampCode}
+                        </span>
+                      </div>
+                      <h3 className="truncate font-serif text-lg font-bold text-[#4A2B1D]">
+                        {activeDestination.city}, {activeDestination.country}
+                      </h3>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-[#785545]">
+                        {activeDestination.highlight}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Contrôles de zoom en bas à gauche */}
               <div className="absolute bottom-3 left-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 shadow-sm backdrop-blur">
