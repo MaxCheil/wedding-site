@@ -154,7 +154,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
 
             <div className="mt-4 rounded-xl bg-[#9E4424] p-3.5 text-xs leading-relaxed text-[#FAF6EE]">
               <strong>Horaires clés :</strong> Samedi 11 septembre à <strong>15h00</strong> pour la
-              cérémonie laïque, puis le dimanche dès <strong>12h00</strong> pour le rebond !
+              cérémonie laïque.
             </div>
           </div>
 
