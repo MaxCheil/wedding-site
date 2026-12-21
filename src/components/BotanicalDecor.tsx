@@ -23,44 +23,75 @@ export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({
   light = false,
   className = '',
 }) => {
-  const stroke = light ? '#FAF6EE' : '#9E4424';
+  const color = light ? '#FAF6EE' : '#9E4424';
   const fillText = light ? '#FAF6EE' : '#4A2B1D';
+
+  const renderSprig = (tx: number, ty: number, scaleX: number, scaleY: number) => (
+    <g transform={`translate(${tx}, ${ty}) scale(${scaleX}, ${scaleY})`}>
+      {/* Tige fine inclinée à 45° */}
+      <path d="M0 0 Q10 -10 22 -18" stroke={color} strokeWidth="1" strokeLinecap="round" />
+      {/* Feuille principale élancée */}
+      <path
+        d="M8 -8 C11 -16, 20 -20, 24 -18 C21 -11, 15 -7, 8 -8 Z"
+        fill={color}
+        fillOpacity="0.18"
+        stroke={color}
+        strokeWidth="1"
+      />
+      {/* Petite feuille latérale gauche */}
+      <path
+        d="M5 -5 C3 -12, 7 -17, 11 -15 C11 -10, 9 -6, 5 -5 Z"
+        fill={color}
+        fillOpacity="0.15"
+        stroke={color}
+        strokeWidth="0.95"
+      />
+      {/* Petite feuille latérale droite */}
+      <path
+        d="M11 -10 C17 -10, 21 -7, 19 -3 C15 -3, 12 -6, 11 -10 Z"
+        fill={color}
+        fillOpacity="0.15"
+        stroke={color}
+        strokeWidth="0.95"
+      />
+    </g>
+  );
 
   return (
     <svg
-      viewBox="0 0 140 120"
+      viewBox="0 0 160 130"
       fill="none"
       aria-label="Monogramme C | M"
       className={className}
     >
-      {/* Ligne centrale verticale */}
-      <line x1="70" y1="12" x2="70" y2="108" stroke={stroke} strokeWidth="1.2" opacity="0.85" />
-      {/* 4 feuilles fines autour du trait central */}
-      <path d="M58 26 C46 18, 42 8, 52 8 C60 8, 64 18, 58 26 Z" stroke={stroke} strokeWidth="1.1" />
-      <path d="M48 10 L58 26" stroke={stroke} strokeWidth="0.9" />
-      <path d="M82 26 C94 18, 98 8, 88 8 C80 8, 76 18, 82 26 Z" stroke={stroke} strokeWidth="1.1" />
-      <path d="M92 10 L82 26" stroke={stroke} strokeWidth="0.9" />
+      {/* Trait vertical central fin */}
+      <line x1="80" y1="14" x2="80" y2="116" stroke={color} strokeWidth="1.3" opacity="0.9" />
 
-      <path d="M58 94 C46 102, 42 112, 52 112 C60 112, 64 102, 58 94 Z" stroke={stroke} strokeWidth="1.1" />
-      <path d="M48 110 L58 94" stroke={stroke} strokeWidth="0.9" />
-      <path d="M82 94 C94 102, 98 112, 88 112 C80 112, 76 102, 82 94 Z" stroke={stroke} strokeWidth="1.1" />
-      <path d="M92 110 L82 94" stroke={stroke} strokeWidth="0.9" />
+      {/* 4 brins de feuillage symétriques comme sur le faire-part */}
+      {renderSprig(73, 30, -1, 1)}
+      {renderSprig(87, 30, 1, 1)}
+      {renderSprig(73, 100, -1, -1)}
+      {renderSprig(87, 100, 1, -1)}
 
       <text
-        x="38"
-        y="71"
+        x="46"
+        y="78"
         textAnchor="middle"
         fill={fillText}
-        className="font-serif text-[36px] font-medium"
+        style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+        fontSize="46"
+        fontWeight="500"
       >
         C
       </text>
       <text
-        x="102"
-        y="71"
+        x="114"
+        y="78"
         textAnchor="middle"
         fill={fillText}
-        className="font-serif text-[36px] font-medium"
+        style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+        fontSize="46"
+        fontWeight="500"
       >
         M
       </text>
