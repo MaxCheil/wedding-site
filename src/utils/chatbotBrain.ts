@@ -12,7 +12,7 @@ export const QUICK_CHAT_PROMPTS = [
   'Où dormir ?',
   'Où se garer ?',
   'Date limite RSVP ?',
-  'Vos voyages ?',
+  'Régimes / Allergies ?',
 ];
 
 export function getBotReply(input: string): string {
@@ -22,8 +22,8 @@ export function getBotReply(input: string): string {
     return `Le mariage se déroule à ${WEDDING_CONFIG.venueTitle}, ${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}. Un parking est disponible sur place.`;
   }
 
-  if (q.includes('heure') || q.includes('horaire') || q.includes('programme') || q.includes('ceremonie') || q.includes('rebond') || q.includes('diner') || q.includes('vin')) {
-    return `Samedi 11 septembre : cérémonie laïque à 15h00, vin d’honneur à 16h30, puis dîner et soirée à 19h30. Dimanche 12 septembre : rebond dès 12h00 !`;
+  if (q.includes('heure') || q.includes('horaire') || q.includes('programme') || q.includes('ceremonie') || q.includes('diner') || q.includes('vin')) {
+    return `Samedi 11 septembre : cérémonie laïque à 15h00, vin d’honneur à 16h30, puis dîner et soirée à 19h30.`;
   }
 
   if (q.includes('dress') || q.includes('tenue') || q.includes('couleur') || q.includes('habill')) {
@@ -44,10 +44,6 @@ export function getBotReply(input: string): string {
 
   if (q.includes('allerg') || q.includes('regime') || q.includes('vegetar') || q.includes('gluten')) {
     return `Aucun souci ! Vous pouvez préciser votre régime alimentaire et celui de votre +1 directement dans le formulaire RSVP.`;
-  }
-
-  if (q.includes('voyage') || q.includes('carte') || q.includes('destination')) {
-    return `Notre carnet de voyage retrace nos 8 escales : Barcelone, Italie, Londres, Corse, Japon, Corée du Sud, Taïwan et Thaïlande !`;
   }
 
   if (q.includes('bonjour') || q.includes('salut') || q.includes('coucou') || q.includes('merci')) {
