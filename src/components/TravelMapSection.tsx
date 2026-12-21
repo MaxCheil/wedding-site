@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
@@ -27,7 +27,101 @@ export const TravelMapSection: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('corse');
   const [yearFilter, setYearFilter] = useState<number | 'all'>('all');
   const [zoom, setZoom] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
   const [showFilterMenu, setShowFilterMenu] = useState(false);
+
+  const mapViewportRef = useRef<HTMLDivElement | null>(null);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const lastPinchDistRef = useRef<number | null>(null);
+  const dragMovedRef = useRef(false);
+
+  const clampPan = (x: number, y: number, currentZoom: number) => {
+    const rect = mapViewportRef.current?.getBoundingClientRect();
+    const maxOffsetX = rect ? (rect.width * (currentZoom - 1)) / 2 + 120 : 280;
+    const maxOffsetY = rect ? (rect.height * (currentZoom - 1)) / 2 + 90 : 200;
+    return {
+      x: Math.min(maxOffsetX, Math.max(-maxOffsetX, x)),
+      y: Math.min(maxOffsetY, Math.max(-maxOffsetY, y)),
+    };
+  };
+
+  useEffect(() => {
+    const el = mapViewportRef.current;
+    if (!el) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      setZoom((prevZoom) => {
+        const nextZoom = Math.min(4, Math.max(1, +(prevZoom * factor).toFixed(2)));
+        if (nextZoom <= 1) {
+          setPan({ x: 0, y: 0 });
+        } else {
+          setPan((p) => clampPan(p.x, p.y, nextZoom));
+        }
+        return nextZoom;
+      });
+    };
+
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    dragMovedRef.current = false;
+    setIsDragging(true);
+    if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      lastPinchDistRef.current = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const prev = pointersRef.current.get(e.pointerId);
+    if (!prev) return;
+
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+      dragMovedRef.current = true;
+    }
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDistRef.current && lastPinchDistRef.current > 0) {
+        const ratio = dist / lastPinchDistRef.current;
+        setZoom((prevZoom) => {
+          const nextZoom = Math.min(4, Math.max(1, +(prevZoom * ratio).toFixed(2)));
+          if (nextZoom <= 1) setPan({ x: 0, y: 0 });
+          return nextZoom;
+        });
+      }
+      lastPinchDistRef.current = dist;
+    } else if (pointersRef.current.size === 1) {
+      setPan((p) => clampPan(p.x + dx, p.y + dy, zoom));
+    }
+  };
+
+  const handlePointerUpOrCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      lastPinchDistRef.current = null;
+    }
+    if (pointersRef.current.size === 0) {
+      setIsDragging(false);
+    }
+  };
+
+  const resetView = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
 
   const filteredDestinations = useMemo(() => {
     if (yearFilter === 'all') return TRAVEL_DESTINATIONS;
@@ -207,13 +301,24 @@ export const TravelMapSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Zone SVG Cartographie Réelle Natural Earth */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F8EDE1] sm:aspect-[16/10]">
+            {/* Zone SVG Cartographie Réelle Natural Earth (Pan souris/doigt + Zoom Ctrl+Molette / 2 doigts) */}
+            <div
+              ref={mapViewportRef}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUpOrCancel}
+              onPointerCancel={handlePointerUpOrCancel}
+              className={`relative aspect-[4/3] w-full touch-none overflow-hidden bg-[#F8EDE1] sm:aspect-[16/10] ${
+                isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+            >
               <div
-                className="h-full w-full transition-transform duration-300 ease-out"
+                className={`h-full w-full ${
+                  isDragging ? '' : 'transition-transform duration-200 ease-out'
+                }`}
                 style={{
-                  transform: `scale(${zoom})`,
-                  transformOrigin: `${(activeXY[0] / MAP_WIDTH) * 100}% ${(activeXY[1] / MAP_HEIGHT) * 100}%`,
+                  transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                  transformOrigin: 'center center',
                 }}
               >
                 <svg
@@ -376,7 +481,7 @@ export const TravelMapSection: React.FC = () => {
               <div className="absolute bottom-3 left-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#B85A3A]/25 bg-[#FFFDF9]/95 shadow-sm backdrop-blur">
                 <button
                   type="button"
-                  onClick={() => setZoom((z) => Math.min(2.4, +(z + 0.35).toFixed(2)))}
+                  onClick={() => setZoom((z) => Math.min(4, +(z + 0.4).toFixed(2)))}
                   aria-label="Zoomer"
                   className="flex h-8 w-8 items-center justify-center text-[#4A372D] transition hover:bg-[#F4EAE0]"
                 >
@@ -385,19 +490,25 @@ export const TravelMapSection: React.FC = () => {
                 <div className="h-px bg-[#E8D5C4]" />
                 <button
                   type="button"
-                  onClick={() => setZoom((z) => Math.max(1, +(z - 0.35).toFixed(2)))}
+                  onClick={() =>
+                    setZoom((z) => {
+                      const next = Math.max(1, +(z - 0.4).toFixed(2));
+                      if (next <= 1) setPan({ x: 0, y: 0 });
+                      return next;
+                    })
+                  }
                   aria-label="Dézoomer"
                   className="flex h-8 w-8 items-center justify-center text-[#4A372D] transition hover:bg-[#F4EAE0]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                {zoom > 1 && (
+                {(zoom > 1 || pan.x !== 0 || pan.y !== 0) && (
                   <>
                     <div className="h-px bg-[#E8D5C4]" />
                     <button
                       type="button"
-                      onClick={() => setZoom(1)}
-                      aria-label="Réinitialiser le zoom"
+                      onClick={resetView}
+                      aria-label="Réinitialiser la vue"
                       className="flex h-8 w-8 items-center justify-center text-[#B85A3A] transition hover:bg-[#F4EAE0]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
