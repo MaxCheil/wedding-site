@@ -29,6 +29,7 @@ export interface TravelDestination {
     | 'italy'
     | 'london'
     | 'corsica'
+    | 'reunion'
     | 'japan'
     | 'korea'
     | 'taiwan'
@@ -170,14 +171,31 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     sceneType: 'korea',
   },
   {
+    id: 'reunion',
+    country: 'La Réunion',
+    city: 'Île de la Réunion',
+    year: 2023,
+    dateLabel: '2023',
+    title: 'Cirques, volcans & lagon',
+    memory:
+      'Randonnées spectaculaires dans le cirque de Mafate, lever de soleil au Piton de la Fournaise et plongée dans le lagon turquoise de l’océan Indien.',
+    highlight: 'Entre sommets volcaniques et lagons tropicaux de l’océan Indien',
+    stampCode: 'RUN • 974',
+    coordinates: [55.5364, -21.1151],
+    isoNumeric: '638',
+    rotation: -2.2,
+    palette: { sky: '#F4D8C2', accent: '#5E715B', detail: '#9E4424' },
+    sceneType: 'reunion',
+  },
+  {
     id: 'corse',
     country: 'Corse',
     city: 'Bonifacio',
-    year: 2022,
-    dateLabel: 'Septembre 2022',
+    year: 2024,
+    dateLabel: '2024',
     title: 'Les falaises au coucher du soleil',
     memory:
-      'Randonnées sauvages sur les sentiers côtiers, baignades dans des criques secrètes et apéritifs face aux falaises calcaires dorées par l’automne naissant.',
+      'Randonnées sauvages sur les sentiers côtiers, baignades dans des criques secrètes et apéritifs face aux falaises calcaires dorées.',
     highlight: 'Les falaises de Bonifacio embrasées par le soleil couchant',
     stampCode: 'CORSE • 2A',
     coordinates: [9.1594, 41.3872],

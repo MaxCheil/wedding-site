@@ -461,6 +461,20 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
         </>
       )}
 
+      {sceneType === 'reunion' && (
+        <>
+          {/* Océan Indien */}
+          <rect x="0" y="124" width="240" height="41" fill="#1E334B" opacity="0.32" />
+          {/* Pitons & Cirques verdoyants */}
+          <path d="M0 126 L56 64 L106 112 L152 54 L215 126 Z" fill="#5E715B" opacity="0.82" />
+          <path d="M90 126 L152 54 L240 126 Z" fill="#475A44" opacity="0.7" />
+          {/* Volcan lueur chaude */}
+          <path d="M148 58 L152 54 L156 58" stroke="#9E4424" strokeWidth="2.5" />
+          {/* Cascade */}
+          <path d="M56 76 Q58 100 54 124" stroke="#FAF6EE" strokeWidth="2.5" opacity="0.85" fill="none" />
+        </>
+      )}
+
       {sceneType === 'corsica' && (
         <>
           {/* Mer Méditerranée */}

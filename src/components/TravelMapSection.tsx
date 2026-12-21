@@ -147,12 +147,12 @@ export const TravelMapSection: React.FC = () => {
     setShowPopover(true);
   };
 
-  // Projection géographique réelle centrée sur l'axe Paris/Europe -> Asie
+  // Projection géographique réelle incluant Paris, Europe, Asie et l'Île de la Réunion
   const { countries, graticulePath, routePaths, projectedPoints } = useMemo(() => {
     const projection = geoNaturalEarth1()
-      .center([68, 32])
-      .scale(385)
-      .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 12]);
+      .center([68, 21])
+      .scale(320)
+      .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 - 10]);
 
     const pathGen = geoPath(projection);
     const topology = worldData as unknown as Topology<{
@@ -394,7 +394,7 @@ export const TravelMapSection: React.FC = () => {
                       dest.city === 'Paris' || dest.city === 'Barcelone' || dest.city === 'Londres'
                         ? dest.city
                         : dest.country;
-                    const dy = dest.id === 'paris' ? -14 : 18;
+                    const dy = dest.id === 'paris' || dest.id === 'reunion' ? -14 : 18;
                     return (
                       <text
                         key={`label-${dest.id}`}
