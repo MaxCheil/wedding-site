@@ -24,9 +24,8 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
     const content = [
       `${WEDDING_CONFIG.coupleNames.toUpperCase()} — ${WEDDING_CONFIG.dateDisplay}`,
       `Lieu : ${WEDDING_CONFIG.venueTitle}, ${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}`,
-      `Cérémonie civile : ${WEDDING_CONFIG.civilCeremony}`,
       '',
-      '=== HÉBERGEMENTS & COUCHAGE ===',
+      '=== HÉBERGEMENTS RECOMMANDÉS ===',
       ...ACCOMMODATIONS.map(
         (a) => `- ${a.name} (${a.distance}) | ${a.priceRange}\n  ${a.description}`
       ),
@@ -121,15 +120,15 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
             </div>
 
             <div className="mt-4 rounded-xl bg-[#9E4424] p-3.5 text-xs leading-relaxed text-[#FAF6EE]">
-              <strong>Cérémonie civile :</strong> Vendredi 10 septembre 2027 à <strong>14h40</strong> à
-              la mairie de Lille, suivie d’un moment à La Ferme d’Hercule.
+              <strong>Horaires clés :</strong> Samedi 11 septembre à <strong>15h00</strong> pour la
+              cérémonie laïque, puis le dimanche dès <strong>12h00</strong> pour le rebond !
             </div>
           </div>
 
           {/* Colonne 2 : Où Dormir ? */}
           <div className="fairepart-ivory flex flex-col rounded-2xl p-6">
             <h2 className="font-serif text-2xl font-semibold text-[#9E4424]">
-              Couchage &amp; Hébergements
+              Où Dormir ?
             </h2>
 
             <div className="mt-4 flex-1 space-y-3.5">

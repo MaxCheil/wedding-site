@@ -19,11 +19,11 @@ export function getBotReply(input: string): string {
   const q = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   if (q.includes('lieu') || q.includes('adresse') || q.includes('ou ') || q.includes('haverskerque') || q.includes('merville') || q.includes('ferme')) {
-    return `Le mariage se déroule à ${WEDDING_CONFIG.venueTitle}, ${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}. Un parking et un couchage sur place (vendredi et samedi) sont disponibles.`;
+    return `Le mariage se déroule à ${WEDDING_CONFIG.venueTitle}, ${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}. Un parking est disponible sur place.`;
   }
 
-  if (q.includes('heure') || q.includes('horaire') || q.includes('programme') || q.includes('ceremonie') || q.includes('rebond') || q.includes('diner') || q.includes('vin') || q.includes('mairie') || q.includes('lille')) {
-    return `Vendredi 10 sept. : cérémonie civile à 14h40 à la mairie de Lille. Samedi 11 sept. : cérémonie laïque à 15h00, vin d’honneur à 16h30, dîner & soirée à 19h30. Dimanche 12 sept. : rebond dès 12h00 !`;
+  if (q.includes('heure') || q.includes('horaire') || q.includes('programme') || q.includes('ceremonie') || q.includes('rebond') || q.includes('diner') || q.includes('vin')) {
+    return `Samedi 11 septembre : cérémonie laïque à 15h00, vin d’honneur à 16h30, puis dîner et soirée à 19h30. Dimanche 12 septembre : rebond dès 12h00 !`;
   }
 
   if (q.includes('dress') || q.includes('tenue') || q.includes('couleur') || q.includes('habill')) {
@@ -34,8 +34,8 @@ export function getBotReply(input: string): string {
     return `Un parking est prévu sur place au 1990 rue de Merville, 59660 Haverskerque. Accès par l’A25, gare d’Hazebrouck (15 min) ou Lille (40 min).`;
   }
 
-  if (q.includes('hotel') || q.includes('dormir') || q.includes('hebergement') || q.includes('couchage')) {
-    return `Un couchage sur place à La Ferme d’Hercule est proposé pour les nuits de vendredi et de samedi ! Des hôtels et gîtes sont aussi disponibles à Merville et Hazebrouck (10–15 min).`;
+  if (q.includes('hotel') || q.includes('dormir') || q.includes('hebergement')) {
+    return `Des hôtels et gîtes sont disponibles à proximité à Merville/Estaires (5–10 min), Hazebrouck (15 min) et en Flandre intérieure.`;
   }
 
   if (q.includes('rsvp') || q.includes('repon') || q.includes('delai') || q.includes('date limite') || q.includes('quand') || q.includes('+1')) {

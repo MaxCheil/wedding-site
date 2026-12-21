@@ -62,7 +62,6 @@ export const WEDDING_CONFIG = {
   venueTitle: 'La Ferme d’Hercule',
   venueName: '1990 Rue de Merville',
   venueAddress: '59660 Haverskerque',
-  civilCeremony: 'Vendredi 10 septembre 2027 à 14h40 à la mairie de Lille',
   contactCamille: '06 12 34 56 78',
   contactPhone: '06 98 76 54 32',
   contactName: 'Maxence',
@@ -250,22 +249,22 @@ export const SCHEDULE_SUNDAY: ScheduleEvent[] = [
 
 export const ACCOMMODATIONS: Accommodation[] = [
   {
-    name: 'Couchage sur place (La Ferme d’Hercule)',
-    stars: 0,
-    distance: 'Sur place',
+    name: 'Hôtels & Chambres à Merville / Estaires',
+    stars: 3,
+    distance: '5 à 10 min en voiture',
     description:
-      'Afin de profiter pleinement de ces instants, un couchage sur place vous est proposé pour les nuits de vendredi et de samedi.',
-    priceRange: 'Nuits de vendredi & samedi',
-    tag: 'Sur place',
+      'Plusieurs adresses confortables situées tout près de La Ferme d’Hercule et de la rue de Merville.',
+    priceRange: '85€ – 130€ / nuit',
+    tag: 'Tout proche',
   },
   {
-    name: 'Hôtels & Chambres à Merville / Hazebrouck',
+    name: 'Hôtels à Hazebrouck',
     stars: 3,
-    distance: '10 à 15 min en voiture',
+    distance: '15 min en voiture',
     description:
-      'Pour celles et ceux qui préfèrent un hôtel à proximité, plusieurs adresses confortables se trouvent à Merville, Estaires et Hazebrouck.',
-    priceRange: '85€ – 135€ / nuit',
-    tag: 'Tout proche',
+      'Idéal si vous arrivez en train (gare d’Hazebrouck à proximité), avec commerces et restaurants.',
+    priceRange: '90€ – 140€ / nuit',
+    tag: 'Proche gare',
   },
   {
     name: 'Gîtes & Airbnbs en Flandre Intérieure',
@@ -289,14 +288,14 @@ export const DRESS_CODE_SWATCHES = [
 
 export const FAQ_ITEMS = [
   {
-    question: 'Cérémonie civile du vendredi ?',
+    question: 'Où se garer le jour J ?',
     answer:
-      'Nous serons très heureux de vous compter à nos côtés pour la cérémonie civile le vendredi 10 septembre 2027 à 14h40 à la mairie de Lille, suivie d’un moment ensemble à La Ferme d’Hercule.',
+      'Un parking est disponible directement sur place à La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque).',
   },
   {
-    question: 'Couchage sur place (vendredi & samedi)',
+    question: 'Comment venir en train ou en voiture ?',
     answer:
-      'Un couchage sur place à La Ferme d’Hercule vous est proposé pour les nuits de vendredi et de samedi afin de profiter pleinement du week-end.',
+      'En voiture via l’A25 (sortie Bailleul / Hazebrouck). En train : gare d’Hazebrouck (15 min) ou gares de Lille (40 min).',
   },
   {
     question: 'Régimes alimentaires & Allergies',

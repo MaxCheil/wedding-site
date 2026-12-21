@@ -164,11 +164,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
           <div className="fairepart-ivory rounded-2xl p-6">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9E4424]">
               <Calendar className="h-3.5 w-3.5" />
-              10, 11 &amp; 12 Septembre 2027
+              11 &amp; 12 Septembre 2027
             </span>
             <h3 className="mt-2 font-script text-3xl text-[#4A2B1D]">Le Programme</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#785545]">
-              Mairie de Lille le vendredi à 14h40, puis le samedi à La Ferme d’Hercule : 15h00 cérémonie laïque, 16h30 vin d’honneur, 19h30 dîner &amp; soirée, et rebond le dimanche dès 12h00.
+              À La Ferme d’Hercule : samedi 15h00 cérémonie laïque, 16h30 vin d’honneur, 19h30 dîner &amp; soirée, et rebond le dimanche dès 12h00.
             </p>
             <button
               type="button"
@@ -181,13 +181,13 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
 
           <div className="fairepart-ivory rounded-2xl p-6">
             <span className="text-xs font-bold uppercase tracking-wider text-[#9E4424]">
-              Haverskerque &amp; Couchage
+              Haverskerque &amp; Alentours
             </span>
             <h3 className="mt-2 font-script text-3xl text-[#4A2B1D]">
               Infos &amp; Hébergements
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#785545]">
-              La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque) vous propose un couchage sur place pour les nuits de vendredi et samedi.
+              Accès à La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque), parking sur place et hébergements recommandés à proximité.
             </p>
             <button
               type="button"

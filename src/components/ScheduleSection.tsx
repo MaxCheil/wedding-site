@@ -25,7 +25,7 @@ export const ScheduleSection: React.FC = () => {
       <div className="text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9E4424]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#9E4424]">
           <Clock className="h-3.5 w-3.5" />
-          10, 11 &amp; 12 Septembre 2027
+          11 &amp; 12 Septembre 2027
         </span>
         <h1 className="mt-3 font-script text-5xl text-[#9E4424] sm:text-6xl">
           Nous avons le plaisir de vous inviter
@@ -36,23 +36,8 @@ export const ScheduleSection: React.FC = () => {
         <BotanicalDivider className="mx-auto mt-3 h-6 w-44" />
       </div>
 
-      {/* Vendredi (Cérémonie civile) */}
-      <div className="mt-10 rounded-2xl border border-[#9E4424]/25 bg-[#9E4424] p-6 text-[#FAF6EE] shadow-md">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <h2 className="font-script text-3xl text-[#FAF6EE]">
-            Vendredi 10 Septembre — Cérémonie Civile
-          </h2>
-          <span className="inline-block rounded-full border border-[#FAF6EE]/40 px-3 py-0.5 text-xs font-semibold">
-            14h40 • Mairie de Lille
-          </span>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-[#FAF6EE]/90">
-          Nous serons très heureux de vous compter également à nos côtés pour la cérémonie civile à la mairie de Lille, suivie d’un moment ensemble à La Ferme d’Hercule.
-        </p>
-      </div>
-
       {/* Samedi */}
-      <div className="mt-12">
+      <div className="mt-10">
         <div className="mb-6 flex items-center justify-between border-b border-[#9E4424]/20 pb-3">
           <h2 className="font-script text-4xl text-[#9E4424]">
             Samedi 11 Septembre
@@ -122,9 +107,9 @@ export const ScheduleSection: React.FC = () => {
       <div className="mt-10 flex items-start gap-3.5 rounded-2xl border border-[#9E4424]/20 bg-[#FAF6EE] p-5">
         <Car className="mt-0.5 h-5 w-5 shrink-0 text-[#9E4424]" />
         <div className="text-sm text-[#4A2B1D]">
-          <strong className="text-[#9E4424]">Stationnement &amp; Couchage sur place :</strong>{' '}
-          Parking sur place à <strong>{WEDDING_CONFIG.venueTitle}</strong> ({WEDDING_CONFIG.venueName},{' '}
-          {WEDDING_CONFIG.venueAddress}) et couchage possible les nuits de vendredi et samedi.
+          <strong className="text-[#9E4424]">Stationnement sur place :</strong>{' '}
+          Un parking est à votre disposition directement à <strong>{WEDDING_CONFIG.venueTitle}</strong> ({WEDDING_CONFIG.venueName},{' '}
+          {WEDDING_CONFIG.venueAddress}).
         </div>
       </div>
     </section>
