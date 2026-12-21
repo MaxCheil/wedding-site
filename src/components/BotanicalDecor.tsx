@@ -26,76 +26,186 @@ export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({
   const color = light ? '#FAF6EE' : '#9E4424';
   const fillText = light ? '#FAF6EE' : '#4A2B1D';
 
-  const renderSprig = (tx: number, ty: number, scaleX: number, scaleY: number) => (
+  // Brin fin à petites aiguilles/feuilles (haut-gauche et bas-droite du faire-part)
+  const renderFeatherySprig = (tx: number, ty: number, scaleX: number, scaleY: number) => (
     <g transform={`translate(${tx}, ${ty}) scale(${scaleX}, ${scaleY})`}>
-      {/* Tige fine inclinée à 45° */}
-      <path d="M0 0 Q10 -10 22 -18" stroke={color} strokeWidth="1" strokeLinecap="round" />
-      {/* Feuille principale élancée */}
+      <path d="M0 0 Q-14 -10 -30 -18" stroke={color} strokeWidth="1.05" strokeLinecap="round" />
+      <path d="M-8 -5 C-12 -12, -16 -14, -18 -13 C-16 -9, -12 -6, -8 -5 Z" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="0.9" />
+      <path d="M-15 -10 C-19 -17, -23 -19, -25 -18 C-23 -14, -19 -11, -15 -10 Z" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="0.9" />
+      <path d="M-22 -14 C-26 -20, -30 -21, -32 -19 C-29 -16, -25 -15, -22 -14 Z" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="0.9" />
+      <path d="M-10 -6 C-16 -4, -22 -3, -24 -5 C-20 -7, -14 -7, -10 -6 Z" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="0.9" />
+      <path d="M-18 -11 C-24 -10, -29 -9, -31 -11 C-27 -13, -22 -12, -18 -11 Z" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="0.9" />
+    </g>
+  );
+
+  // Grande feuille nervurée (haut-droite et bas-gauche du faire-part)
+  const renderVeinedLeaf = (tx: number, ty: number, scaleX: number, scaleY: number) => (
+    <g transform={`translate(${tx}, ${ty}) scale(${scaleX}, ${scaleY})`}>
+      <path d="M0 0 Q8 -9 14 -14" stroke={color} strokeWidth="1.05" strokeLinecap="round" />
       <path
-        d="M8 -8 C11 -16, 20 -20, 24 -18 C21 -11, 15 -7, 8 -8 Z"
+        d="M8 -8 C10 -18, 22 -24, 30 -23 C28 -14, 19 -6, 8 -8 Z"
         fill={color}
-        fillOpacity="0.18"
+        fillOpacity="0.14"
         stroke={color}
-        strokeWidth="1"
+        strokeWidth="1.05"
       />
-      {/* Petite feuille latérale gauche */}
-      <path
-        d="M5 -5 C3 -12, 7 -17, 11 -15 C11 -10, 9 -6, 5 -5 Z"
-        fill={color}
-        fillOpacity="0.15"
-        stroke={color}
-        strokeWidth="0.95"
-      />
-      {/* Petite feuille latérale droite */}
-      <path
-        d="M11 -10 C17 -10, 21 -7, 19 -3 C15 -3, 12 -6, 11 -10 Z"
-        fill={color}
-        fillOpacity="0.15"
-        stroke={color}
-        strokeWidth="0.95"
-      />
+      {/* Nervures internes fines */}
+      <path d="M9 -9 Q19 -16 29 -22" stroke={color} strokeWidth="0.7" opacity="0.85" />
+      <path d="M12 -13 Q19 -17 26 -20" stroke={color} strokeWidth="0.55" opacity="0.65" />
+      <path d="M13 -9 Q19 -12 25 -17" stroke={color} strokeWidth="0.55" opacity="0.65" />
     </g>
   );
 
   return (
     <svg
-      viewBox="0 0 160 130"
+      viewBox="0 0 180 140"
       fill="none"
       aria-label="Monogramme C | M"
       className={className}
     >
       {/* Trait vertical central fin */}
-      <line x1="80" y1="14" x2="80" y2="116" stroke={color} strokeWidth="1.3" opacity="0.9" />
+      <line x1="90" y1="12" x2="90" y2="128" stroke={color} strokeWidth="1.35" opacity="0.92" />
 
-      {/* 4 brins de feuillage symétriques comme sur le faire-part */}
-      {renderSprig(73, 30, -1, 1)}
-      {renderSprig(87, 30, 1, 1)}
-      {renderSprig(73, 100, -1, -1)}
-      {renderSprig(87, 100, 1, -1)}
+      {/* Disposition diagonale exacte du faire-part */}
+      {renderFeatherySprig(82, 34, 1, 1)}
+      {renderVeinedLeaf(98, 34, 1, 1)}
+      {renderVeinedLeaf(82, 106, -1, -1)}
+      {renderFeatherySprig(98, 106, -1, -1)}
 
       <text
-        x="46"
-        y="78"
+        x="52"
+        y="84"
         textAnchor="middle"
         fill={fillText}
         style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-        fontSize="46"
+        fontSize="50"
         fontWeight="500"
       >
         C
       </text>
       <text
-        x="114"
-        y="78"
+        x="128"
+        y="84"
         textAnchor="middle"
         fill={fillText}
         style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-        fontSize="46"
+        fontSize="50"
         fontWeight="500"
       >
         M
       </text>
     </svg>
+  );
+};
+
+export const BotanicalFrame: React.FC<{ light?: boolean }> = ({ light = true }) => {
+  const color = light ? '#FAF6EE' : '#9E4424';
+  const leafPairs = Array.from({ length: 14 });
+  const sidePairs = Array.from({ length: 10 });
+
+  return (
+    <div className="pointer-events-none absolute inset-2.5 sm:inset-4" aria-hidden="true">
+      {/* Bordure Haute */}
+      <svg
+        viewBox="0 0 600 24"
+        preserveAspectRatio="none"
+        className="absolute inset-x-3 top-0 h-5 w-[calc(100%-1.5rem)] opacity-85"
+        fill="none"
+      >
+        <line x1="8" y1="12" x2="290" y2="12" stroke={color} strokeWidth="0.9" />
+        <line x1="310" y1="12" x2="592" y2="12" stroke={color} strokeWidth="0.9" />
+        {leafPairs.map((_, i) => {
+          const xL = 22 + i * 19;
+          const xR = 578 - i * 19;
+          return (
+            <g key={i}>
+              <path d={`M${xL} 12 C${xL - 3} 5, ${xL - 9} 4, ${xL - 11} 8 C${xL - 8} 11, ${xL - 3} 12, ${xL} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xL} 12 C${xL - 3} 19, ${xL - 9} 20, ${xL - 11} 16 C${xL - 8} 13, ${xL - 3} 12, ${xL} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xR} 12 C${xR + 3} 5, ${xR + 9} 4, ${xR + 11} 8 C${xR + 8} 11, ${xR + 3} 12, ${xR} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xR} 12 C${xR + 3} 19, ${xR + 9} 20, ${xR + 11} 16 C${xR + 8} 13, ${xR + 3} 12, ${xR} 12 Z`} stroke={color} strokeWidth="0.85" />
+            </g>
+          );
+        })}
+        {/* Petites fleurs au centre */}
+        <circle cx="294" cy="12" r="4" stroke={color} strokeWidth="0.9" />
+        <circle cx="306" cy="12" r="4" stroke={color} strokeWidth="0.9" />
+      </svg>
+
+      {/* Bordure Basse */}
+      <svg
+        viewBox="0 0 600 24"
+        preserveAspectRatio="none"
+        className="absolute inset-x-3 bottom-0 h-5 w-[calc(100%-1.5rem)] rotate-180 opacity-85"
+        fill="none"
+      >
+        <line x1="8" y1="12" x2="290" y2="12" stroke={color} strokeWidth="0.9" />
+        <line x1="310" y1="12" x2="592" y2="12" stroke={color} strokeWidth="0.9" />
+        {leafPairs.map((_, i) => {
+          const xL = 22 + i * 19;
+          const xR = 578 - i * 19;
+          return (
+            <g key={i}>
+              <path d={`M${xL} 12 C${xL - 3} 5, ${xL - 9} 4, ${xL - 11} 8 C${xL - 8} 11, ${xL - 3} 12, ${xL} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xL} 12 C${xL - 3} 19, ${xL - 9} 20, ${xL - 11} 16 C${xL - 8} 13, ${xL - 3} 12, ${xL} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xR} 12 C${xR + 3} 5, ${xR + 9} 4, ${xR + 11} 8 C${xR + 8} 11, ${xR + 3} 12, ${xR} 12 Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M${xR} 12 C${xR + 3} 19, ${xR + 9} 20, ${xR + 11} 16 C${xR + 8} 13, ${xR + 3} 12, ${xR} 12 Z`} stroke={color} strokeWidth="0.85" />
+            </g>
+          );
+        })}
+        <circle cx="294" cy="12" r="4" stroke={color} strokeWidth="0.9" />
+        <circle cx="306" cy="12" r="4" stroke={color} strokeWidth="0.9" />
+      </svg>
+
+      {/* Bordure Gauche */}
+      <svg
+        viewBox="0 0 24 440"
+        preserveAspectRatio="none"
+        className="absolute inset-y-3 left-0 h-[calc(100%-1.5rem)] w-5 opacity-85"
+        fill="none"
+      >
+        <line x1="12" y1="8" x2="12" y2="212" stroke={color} strokeWidth="0.9" />
+        <line x1="12" y1="228" x2="12" y2="432" stroke={color} strokeWidth="0.9" />
+        {sidePairs.map((_, i) => {
+          const yT = 24 + i * 19;
+          const yB = 416 - i * 19;
+          return (
+            <g key={i}>
+              <path d={`M12 ${yT} C5 ${yT - 3}, 4 ${yT - 9}, 8 ${yT - 11} C11 ${yT - 8}, 12 ${yT - 3}, 12 ${yT} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yT} C19 ${yT - 3}, 20 ${yT - 9}, 16 ${yT - 11} C13 ${yT - 8}, 12 ${yT - 3}, 12 ${yT} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yB} C5 ${yB + 3}, 4 ${yB + 9}, 8 ${yB + 11} C11 ${yB + 8}, 12 ${yB + 3}, 12 ${yB} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yB} C19 ${yB + 3}, 20 ${yB + 9}, 16 ${yB + 11} C13 ${yB + 8}, 12 ${yB + 3}, 12 ${yB} Z`} stroke={color} strokeWidth="0.85" />
+            </g>
+          );
+        })}
+        <circle cx="12" cy="215" r="4" stroke={color} strokeWidth="0.9" />
+        <circle cx="12" cy="225" r="4" stroke={color} strokeWidth="0.9" />
+      </svg>
+
+      {/* Bordure Droite */}
+      <svg
+        viewBox="0 0 24 440"
+        preserveAspectRatio="none"
+        className="absolute inset-y-3 right-0 h-[calc(100%-1.5rem)] w-5 rotate-180 opacity-85"
+        fill="none"
+      >
+        <line x1="12" y1="8" x2="12" y2="212" stroke={color} strokeWidth="0.9" />
+        <line x1="12" y1="228" x2="12" y2="432" stroke={color} strokeWidth="0.9" />
+        {sidePairs.map((_, i) => {
+          const yT = 24 + i * 19;
+          const yB = 416 - i * 19;
+          return (
+            <g key={i}>
+              <path d={`M12 ${yT} C5 ${yT - 3}, 4 ${yT - 9}, 8 ${yT - 11} C11 ${yT - 8}, 12 ${yT - 3}, 12 ${yT} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yT} C19 ${yT - 3}, 20 ${yT - 9}, 16 ${yT - 11} C13 ${yT - 8}, 12 ${yT - 3}, 12 ${yT} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yB} C5 ${yB + 3}, 4 ${yB + 9}, 8 ${yB + 11} C11 ${yB + 8}, 12 ${yB + 3}, 12 ${yB} Z`} stroke={color} strokeWidth="0.85" />
+              <path d={`M12 ${yB} C19 ${yB + 3}, 20 ${yB + 9}, 16 ${yB + 11} C13 ${yB + 8}, 12 ${yB + 3}, 12 ${yB} Z`} stroke={color} strokeWidth="0.85" />
+            </g>
+          );
+        })}
+        <circle cx="12" cy="215" r="4" stroke={color} strokeWidth="0.9" />
+        <circle cx="12" cy="225" r="4" stroke={color} strokeWidth="0.9" />
+      </svg>
+    </div>
   );
 };
 

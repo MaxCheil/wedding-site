@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Calendar, Compass, Heart, MapPin, MessageCircle } from 'lucide-react';
 import { TRAVEL_DESTINATIONS, WEDDING_CONFIG } from '../data/weddingData';
-import { BotanicalDivider, DestinationVisual, MonogramCM } from './BotanicalDecor';
+import { BotanicalDivider, BotanicalFrame, DestinationVisual, MonogramCM } from './BotanicalDecor';
 
 export type PageId = 'home' | 'travel' | 'schedule' | 'info' | 'quiz' | 'rsvp';
 
@@ -41,9 +41,10 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
     <div className="relative overflow-hidden">
       {/* Hero inspiré directement de la couverture terracotta du faire-part */}
       <section className="px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pt-12">
-        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-4 sm:p-6">
-          {/* Cadre fin botanique intérieur */}
-          <div className="rounded-2xl border border-[#FAF6EE]/45 px-5 py-10 text-center sm:px-10 sm:py-14">
+        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-6 sm:p-10">
+          {/* Couronne de feuillage sur les 4 côtés comme sur le faire-part */}
+          <BotanicalFrame light />
+          <div className="relative z-10 px-4 py-8 text-center sm:px-10 sm:py-12">
             <MonogramCM light className="mx-auto h-24 w-28 sm:h-28 sm:w-32" />
 
             <p className="mt-3 font-serif text-xl font-medium tracking-wide text-[#FAF6EE] sm:text-2xl">
