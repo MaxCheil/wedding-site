@@ -50,8 +50,8 @@ export const TravelMapSection: React.FC = () => {
     setSelectedId(TRAVEL_DESTINATIONS[nextIdx].id);
   };
 
-  // Projection géographique réelle centrée sur l'axe Europe (Barcelone) -> Asie (Japon/Thaïlande)
-  const { countries, graticulePath, routePath, projectedPoints } = useMemo(() => {
+  // Projection géographique réelle centrée sur l'axe Paris/Europe -> Asie
+  const { countries, graticulePath, routePaths, projectedPoints } = useMemo(() => {
     const projection = geoNaturalEarth1()
       .center([68, 32])
       .scale(385)
@@ -70,11 +70,17 @@ export const TravelMapSection: React.FC = () => {
 
     const grat = pathGen(geoGraticule10()) ?? '';
 
-    const routeGeoJson: GeoJSON.LineString = {
-      type: 'LineString',
-      coordinates: TRAVEL_DESTINATIONS.map((d) => d.coordinates),
-    };
-    const route = pathGen(routeGeoJson) ?? '';
+    const parisDest = TRAVEL_DESTINATIONS.find((d) => d.id === 'paris') ?? TRAVEL_DESTINATIONS[0];
+    const routes: { id: string; d: string }[] = [];
+    for (const dest of TRAVEL_DESTINATIONS) {
+      if (dest.id === parisDest.id) continue;
+      const line: GeoJSON.LineString = {
+        type: 'LineString',
+        coordinates: [parisDest.coordinates, dest.coordinates],
+      };
+      const dStr = pathGen(line);
+      if (dStr) routes.push({ id: dest.id, d: dStr });
+    }
 
     const pts = new Map<string, [number, number]>();
     for (const dest of TRAVEL_DESTINATIONS) {
@@ -85,7 +91,7 @@ export const TravelMapSection: React.FC = () => {
     return {
       countries: countryPaths,
       graticulePath: grat,
-      routePath: route,
+      routePaths: routes,
       projectedPoints: pts,
     };
   }, []);
@@ -253,29 +259,39 @@ export const TravelMapSection: React.FC = () => {
                     })}
                   </g>
 
-                  {/* Route géodésique pointillée entre les 7 escales */}
-                  <path
-                    d={routePath}
-                    fill="none"
-                    stroke="#934227"
-                    strokeWidth="2.1"
-                    strokeDasharray="5 5"
-                    opacity="0.8"
-                  />
+                  {/* Routes géodésiques pointillées rayonnant depuis Paris */}
+                  <g>
+                    {routePaths.map((r) => {
+                      const isActiveRoute = r.id === activeDestination.id;
+                      return (
+                        <path
+                          key={`route-${r.id}`}
+                          d={r.d}
+                          fill="none"
+                          stroke={isActiveRoute ? '#9E4424' : '#934227'}
+                          strokeWidth={isActiveRoute ? 2.6 : 1.5}
+                          strokeDasharray="5 5"
+                          opacity={isActiveRoute ? 0.95 : 0.48}
+                          className="transition-all duration-300"
+                        />
+                      );
+                    })}
+                  </g>
 
                   {/* Étiquettes des destinations */}
                   {TRAVEL_DESTINATIONS.map((dest) => {
                     const xy = projectedPoints.get(dest.id);
                     if (!xy) return null;
                     const label =
-                      dest.city === 'Barcelone' || dest.city === 'Londres'
+                      dest.city === 'Paris' || dest.city === 'Barcelone' || dest.city === 'Londres'
                         ? dest.city
                         : dest.country;
+                    const dy = dest.id === 'paris' ? -14 : 18;
                     return (
                       <text
                         key={`label-${dest.id}`}
                         x={xy[0]}
-                        y={xy[1] + 18}
+                        y={xy[1] + dy}
                         textAnchor="middle"
                         className="pointer-events-none fill-[#6D3520] font-serif text-[11px] font-semibold italic"
                       >
@@ -436,7 +452,11 @@ export const TravelMapSection: React.FC = () => {
                   >
                     <span>{dest.year}</span>
                     <span>•</span>
-                    <span>{dest.city === 'Barcelone' || dest.city === 'Londres' ? dest.city : dest.country}</span>
+                    <span>
+                      {dest.city === 'Paris' || dest.city === 'Barcelone' || dest.city === 'Londres'
+                        ? dest.city
+                        : dest.country}
+                    </span>
                   </button>
                 );
               })}

@@ -23,7 +23,16 @@ export interface TravelDestination {
     accent: string;
     detail: string;
   };
-  sceneType: 'barcelona' | 'italy' | 'london' | 'corsica' | 'japan' | 'korea' | 'taiwan' | 'thailand';
+  sceneType:
+    | 'paris'
+    | 'barcelona'
+    | 'italy'
+    | 'london'
+    | 'corsica'
+    | 'japan'
+    | 'korea'
+    | 'taiwan'
+    | 'thailand';
 }
 
 export interface ScheduleEvent {
@@ -73,6 +82,23 @@ export const WEDDING_CONFIG = {
 };
 
 export const TRAVEL_DESTINATIONS: TravelDestination[] = [
+  {
+    id: 'paris',
+    country: 'France',
+    city: 'Paris',
+    year: 2018,
+    dateLabel: 'Depuis 2018',
+    title: 'Notre port d’attache',
+    memory:
+      'La ville où nous vivons et d’où partent toutes nos aventures depuis 2018 : balades le long de la Seine, cafés parisiens et retours à la maison après chaque voyage.',
+    highlight: 'Notre ville de cœur & point de départ de tous nos voyages',
+    stampCode: 'PAR • HOME',
+    coordinates: [2.3522, 48.8566],
+    isoNumeric: '250',
+    rotation: -1.5,
+    palette: { sky: '#F5E0CC', accent: '#9E4424', detail: '#C99342' },
+    sceneType: 'paris',
+  },
   {
     id: 'barcelone',
     country: 'Espagne',

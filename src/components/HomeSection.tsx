@@ -135,7 +135,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
           </button>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
           {TRAVEL_DESTINATIONS.map((dest) => (
             <button
               key={dest.id}
@@ -152,7 +152,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
                   {dest.year}
                 </div>
                 <div className="truncate font-serif text-base font-semibold text-[#4A2B1D]">
-                  {dest.city === 'Barcelone' || dest.city === 'Londres' ? dest.city : dest.country}
+                  {dest.city === 'Paris' || dest.city === 'Barcelone' || dest.city === 'Londres'
+                    ? dest.city
+                    : dest.country}
                 </div>
                 <div className="truncate text-[11px] text-[#785545]">{dest.city}</div>
               </div>

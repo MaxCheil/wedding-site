@@ -329,6 +329,25 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
       {/* Soleil doux d'automne */}
       <circle cx="186" cy="42" r="20" fill={palette.detail} opacity="0.28" />
 
+      {sceneType === 'paris' && (
+        <>
+          {/* La Seine */}
+          <path d="M0 132 Q120 122 240 132 L240 165 L0 165 Z" fill="#1E334B" opacity="0.22" />
+          {/* Tour Eiffel stylisée */}
+          <path
+            d="M114 34 L120 26 L126 34 L129 66 L142 128 L128 128 Q120 112 112 128 L98 128 L111 66 Z"
+            fill={palette.accent}
+          />
+          <rect x="111" y="72" width="18" height="3.5" fill="#FAF5EE" opacity="0.7" />
+          <rect x="107" y="96" width="26" height="3.5" fill="#FAF5EE" opacity="0.7" />
+          {/* Toits parisiens & arbres d'automne */}
+          <rect x="24" y="106" width="52" height="24" fill="#E8D5C4" stroke={palette.accent} strokeWidth="1" />
+          <rect x="164" y="108" width="52" height="22" fill="#E8D5C4" stroke={palette.accent} strokeWidth="1" />
+          <circle cx="48" cy="112" r="10" fill="#C99342" opacity="0.7" />
+          <circle cx="190" cy="114" r="9" fill="#B85A3A" opacity="0.65" />
+        </>
+      )}
+
       {sceneType === 'barcelona' && (
         <>
           <path d="M0 132 Q60 118 130 128 T240 122 L240 165 L0 165 Z" fill="#1E334B" opacity="0.22" />
