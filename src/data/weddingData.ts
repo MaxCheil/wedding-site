@@ -87,11 +87,11 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     id: 'paris',
     country: 'France',
     city: 'Paris',
-    year: 2018,
-    dateLabel: 'Depuis 2018',
+    year: 2017,
+    dateLabel: 'Depuis 2017',
     title: 'Notre port d’attache',
     memory:
-      'La ville où nous vivons et d’où partent toutes nos aventures depuis 2018 : balades le long de la Seine, cafés parisiens et retours à la maison après chaque voyage.',
+      'La ville où nous vivons et d’où partent toutes nos aventures depuis 2017 : balades le long de la Seine, cafés parisiens et retours à la maison après chaque voyage.',
     highlight: 'Notre ville de cœur & point de départ de tous nos voyages',
     stampCode: 'PAR • HOME',
     coordinates: [2.3522, 48.8566],
@@ -456,10 +456,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q4',
-    question: 'Dans quelle ville vivent-ils et d’où partent toutes leurs aventures depuis 2018 ?',
+    question: 'Dans quelle ville vivent-ils et d’où partent toutes leurs aventures depuis 2017 ?',
     options: ['Lille', 'Paris', 'Lyon', 'Bordeaux'],
     correctIndex: 1,
-    funFact: 'Paris est leur port d’attache depuis 2018 avant chaque nouveau départ à l’aventure !',
+    funFact: 'Paris est leur port d’attache depuis 2017 avant chaque nouveau départ à l’aventure !',
   },
   {
     id: 'q5',
