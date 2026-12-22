@@ -74,8 +74,8 @@ export const WEDDING_CONFIG = {
   venueTitle: 'La Ferme d’Hercule',
   venueName: '1990 Rue de Merville',
   venueAddress: '59660 Haverskerque',
-  contactCamille: '06 12 34 56 78',
-  contactPhone: '06 98 76 54 32',
+  contactCamille: '06 83 24 70 35',
+  contactPhone: '06 73 69 86 96',
   contactName: 'Maxence',
   contactEmail: 'bonjour@camilleetmaxence2027.fr',
   rsvpWebhookUrl:
