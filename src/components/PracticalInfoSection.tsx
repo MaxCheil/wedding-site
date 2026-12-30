@@ -6,22 +6,43 @@ import {
   ExternalLink,
   MapPin,
   MessageCircle,
+  Phone,
   Plane,
   Train,
+  Users,
 } from 'lucide-react';
 import {
   ACCOMMODATIONS,
   FAQ_ITEMS,
   WEDDING_CONFIG,
+  WITNESSES,
   type Accommodation,
+  type Witness,
 } from '../data/weddingData';
 import { BotanicalDivider } from './BotanicalDecor';
 
 type CategoryFilter = 'all' | Accommodation['category'];
+type WitnessFilter = 'all' | Witness['side'];
+
+function getWitnessInitials(witness: Witness): string {
+  const first = witness.firstName.trim().charAt(0).toUpperCase();
+  const hasRealLastName = witness.lastName.trim() && !witness.lastName.includes('[');
+  const last = hasRealLastName ? witness.lastName.trim().charAt(0).toUpperCase() : '';
+  return `${first}${last}`;
+}
+
+function getTelHref(phone: string): string | undefined {
+  const cleaned = phone.replace(/[^+\d]/g, '');
+  return cleaned.length >= 6 ? `tel:${cleaned}` : undefined;
+}
 
 export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onOpenChat }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+  const [witnessFilter, setWitnessFilter] = useState<WitnessFilter>('all');
+
+  const filteredWitnesses =
+    witnessFilter === 'all' ? WITNESSES : WITNESSES.filter((w) => w.side === witnessFilter);
 
   const filteredAccommodations =
     categoryFilter === 'all'
@@ -285,8 +306,116 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
           </div>
         </div>
 
+        {/* Section Témoins & Contacts */}
+        <div className="fairepart-ivory mt-8 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E4424]">
+                <Users className="h-4 w-4" />
+                <span>Contacts &amp; Équipe du Jour J</span>
+              </div>
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#9E4424] sm:text-3xl">
+                Nos Témoins
+              </h2>
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#785545] sm:text-sm">
+                Une surprise à préparer, un discours, une question logistique ou un covoiturage ?
+                N’hésitez pas à contacter directement nos témoins !
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { id: 'all', label: `Tous (${WITNESSES.length})` },
+                { id: 'groom', label: 'Côté Maxence (3)' },
+                { id: 'bride', label: 'Côté Camille (3)' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setWitnessFilter(tab.id as WitnessFilter)}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                    witnessFilter === tab.id
+                      ? 'bg-[#9E4424] text-[#FAF6EE]'
+                      : 'bg-[#F4EDE2] text-[#785545] hover:bg-[#E6D9C7]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredWitnesses.map((witness) => {
+              const telHref = getTelHref(witness.phone);
+              const badgeClass =
+                witness.side === 'groom'
+                  ? 'bg-[#1E334B]/10 text-[#1E334B]'
+                  : 'bg-[#9E4424]/10 text-[#9E4424]';
+
+              return (
+                <article
+                  key={witness.id}
+                  className="flex flex-col justify-between rounded-xl border border-[#E6D9C7] bg-[#FCF9F2] p-4 transition hover:border-[#9E4424]/45"
+                >
+                  <div>
+                    <div className="flex items-center gap-3.5">
+                      {witness.photo ? (
+                        <img
+                          src={witness.photo}
+                          alt={`${witness.firstName} ${witness.lastName}`}
+                          className="h-14 w-14 shrink-0 rounded-full border-2 border-[#E6D9C7] object-cover"
+                        />
+                      ) : (
+                        <div
+                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#E6D9C7] bg-[#F4EDE2] font-serif text-lg font-bold text-[#9E4424]"
+                          aria-hidden="true"
+                        >
+                          {getWitnessInitials(witness)}
+                        </div>
+                      )}
+
+                      <div className="min-w-0">
+                        <h3 className="truncate font-serif text-lg font-bold text-[#4A2B1D]">
+                          {witness.firstName} {witness.lastName}
+                        </h3>
+                        <span
+                          className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeClass}`}
+                        >
+                          {witness.role}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-3 text-xs leading-relaxed text-[#785545]">
+                      {witness.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 border-t border-[#E6D9C7]/70 pt-3">
+                    {telHref ? (
+                      <a
+                        href={telHref}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6D9C7] bg-[#F4EDE2]/70 px-3 py-2 text-xs font-semibold text-[#9E4424] transition hover:border-[#9E4424] hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        <span>{witness.phone}</span>
+                      </a>
+                    ) : (
+                      <div className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#E6D9C7] bg-[#F4EDE2]/50 px-3 py-2 text-xs font-medium text-[#785545]">
+                        <Phone className="h-3.5 w-3.5 text-[#9E4424]" />
+                        <span>{witness.phone}</span>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Bannière contacts */}
-        <div className="fairepart-ivory mt-8 flex flex-wrap items-center justify-center gap-3 rounded-2xl px-5 py-4 text-center text-sm text-[#4A2B1D]">
+        <div className="fairepart-ivory mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl px-5 py-4 text-center text-sm text-[#4A2B1D]">
           <MessageCircle className="h-4 w-4 text-[#9E4424]" />
           <span>
             Une question ?{' '}

@@ -1,4 +1,4 @@
-import { WEDDING_CONFIG } from '../data/weddingData';
+import { WEDDING_CONFIG, WITNESSES } from '../data/weddingData';
 
 export interface ChatMessage {
   id: string;
@@ -44,6 +44,16 @@ export function getBotReply(input: string): string {
 
   if (q.includes('allerg') || q.includes('regime') || q.includes('vegetar') || q.includes('gluten')) {
     return `Aucun souci ! Vous pouvez préciser votre régime alimentaire et celui de votre +1 directement dans le formulaire RSVP.`;
+  }
+
+  if (q.includes('temoin') || q.includes('contact') || q.includes('telephone') || q.includes('numero')) {
+    const groomNames = WITNESSES.filter((w) => w.side === 'groom')
+      .map((w) => w.firstName)
+      .join(', ');
+    const brideNames = WITNESSES.filter((w) => w.side === 'bride')
+      .map((w) => w.firstName)
+      .join(', ');
+    return `Nos témoins sont à votre disposition ! Pour Maxence : ${groomNames}. Pour Camille : ${brideNames}. Retrouvez leurs coordonnées et profils dans l’onglet Infos Pratiques.`;
   }
 
   if (q.includes('bonjour') || q.includes('salut') || q.includes('coucou') || q.includes('merci')) {

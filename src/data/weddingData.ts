@@ -64,6 +64,17 @@ export interface QuizQuestion {
   funFact: string;
 }
 
+export interface Witness {
+  id: string;
+  firstName: string;
+  lastName: string;
+  side: 'groom' | 'bride';
+  role: string;
+  phone: string;
+  description: string;
+  photo?: string;
+}
+
 export const WEDDING_CONFIG = {
   coupleNames: 'Camille & Maxence',
   coupleInitials: 'C | M',
@@ -483,5 +494,62 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['14h00', '15h00', '16h30', '19h30'],
     correctIndex: 1,
     funFact: 'Rendez-vous à 15h00 à La Ferme d’Hercule, suivi du vin d’honneur à 16h30 et du dîner à 19h30 !',
+  },
+];
+
+export const WITNESSES: Witness[] = [
+  {
+    id: 'edouard',
+    firstName: 'Édouard',
+    lastName: '[Nom]',
+    side: 'groom',
+    role: 'Témoin de Maxence',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
+  },
+  {
+    id: 'romain',
+    firstName: 'Romain',
+    lastName: '[Nom]',
+    side: 'groom',
+    role: 'Témoin de Maxence',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
+  },
+  {
+    id: 'julien',
+    firstName: 'Julien',
+    lastName: '[Nom]',
+    side: 'groom',
+    role: 'Témoin de Maxence',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
+  },
+  {
+    id: 'lolita',
+    firstName: 'Lolita',
+    lastName: '[Nom]',
+    side: 'bride',
+    role: 'Témoin de Camille',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
+  },
+  {
+    id: 'romane',
+    firstName: 'Romane',
+    lastName: '[Nom]',
+    side: 'bride',
+    role: 'Témoin de Camille',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
+  },
+  {
+    id: 'clara',
+    firstName: 'Clara',
+    lastName: '[Nom]',
+    side: 'bride',
+    role: 'Témoin de Camille',
+    phone: '06 XX XX XX XX',
+    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
   },
 ];
