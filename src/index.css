@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Early Plum";
+  src: url("/fonts/EarlyPlum.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-script: "Early Plum", "Great Vibes", "Cormorant Garamond", cursive;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Palette exacte du faire-part : Terracotta profond, Lin ivoire & Encre brune */
