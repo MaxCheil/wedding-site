@@ -546,9 +546,10 @@ export const WITNESSES: Witness[] = [
     firstName: 'Lolita',
     lastName: 'Perron',
     side: 'bride',
-    role: 'Témoin de Camille',
+    role: 'Témoin de Camille • Maîtresse de cérémonie',
     phone: '06 02 33 24 34',
-    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
+    description:
+      'Témoin de Camille et maîtresse de cérémonie : votre contact privilégié pour coordonner les discours, animations et surprises du jour J.',
   },
   {
     id: 'romane',
