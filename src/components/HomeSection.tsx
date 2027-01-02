@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Calendar, Compass, Heart, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, Calendar, Compass, Heart, Info, MapPin, MessageCircle } from 'lucide-react';
 import { TRAVEL_DESTINATIONS, WEDDING_CONFIG } from '../data/weddingData';
 import {
   BotanicalDivider,
@@ -114,6 +114,20 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
                 Notre Carte de Voyage
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Note importante sur l'accueil (sans enfant sauf impossibilité) */}
+      <section className="px-3 pb-2 sm:px-6 lg:px-8">
+        <div className="fairepart-ivory mx-auto flex max-w-4xl items-start gap-3.5 rounded-2xl border-l-4 border-l-[#B24F30] px-5 py-4 sm:items-center sm:px-6">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B24F30]/12 text-[#B24F30]">
+            <Info className="h-4 w-4" />
+          </div>
+          <div className="text-sm leading-relaxed text-[#4A2B1D]">
+            <strong className="font-semibold text-[#B24F30]">Note importante :</strong> Pour que
+            chacun puisse profiter pleinement de la fête, cette journée est prévue entre adultes{' '}
+            <strong className="font-semibold">(sans enfant, sauf impossibilité de garde)</strong>.
           </div>
         </div>
       </section>
