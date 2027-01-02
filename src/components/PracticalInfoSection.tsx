@@ -41,8 +41,11 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [witnessFilter, setWitnessFilter] = useState<WitnessFilter>('all');
 
-  const filteredWitnesses =
-    witnessFilter === 'all' ? WITNESSES : WITNESSES.filter((w) => w.side === witnessFilter);
+  const filteredWitnesses = (
+    witnessFilter === 'all' ? WITNESSES : WITNESSES.filter((w) => w.side === witnessFilter)
+  )
+    .slice()
+    .sort((a, b) => a.firstName.localeCompare(b.firstName, 'fr', { sensitivity: 'base' }));
 
   const filteredAccommodations =
     categoryFilter === 'all'
