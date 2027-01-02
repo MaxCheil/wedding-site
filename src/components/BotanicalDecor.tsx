@@ -7,8 +7,16 @@ export const DestinationVisual: React.FC<{
   interactive?: boolean;
 }> = ({ destination, interactive = false }) => {
   const photos = destination.photos ?? [];
-  const [photoIdx, setPhotoIdx] = useState(0);
+  const [photoIdx, setPhotoIdx] = useState(() =>
+    photos.length > 1 ? Math.floor(Math.random() * photos.length) : 0
+  );
+  const [prevDestId, setPrevDestId] = useState(destination.id);
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+
+  if (destination.id !== prevDestId) {
+    setPrevDestId(destination.id);
+    setPhotoIdx(photos.length > 1 ? Math.floor(Math.random() * photos.length) : 0);
+  }
 
   // Réinitialise l'index si la destination change
   const safeIdx = photoIdx < photos.length ? photoIdx : 0;
