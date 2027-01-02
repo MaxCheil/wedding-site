@@ -47,10 +47,10 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
     <div className="relative overflow-hidden">
       {/* Hero inspiré directement de la couverture terracotta du faire-part */}
       <section className="px-3 py-3 sm:px-6 sm:py-4 lg:px-8 lg:py-5">
-        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-2.5 sm:p-5 lg:p-6">
+        <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-3.5 sm:p-5 lg:p-6">
           {/* Couronne de feuillage sur les 4 côtés comme sur le faire-part */}
           <BotanicalFrame light />
-          <div className="relative z-10 px-3 py-4 text-center sm:px-8 sm:py-5 lg:py-6">
+          <div className="relative z-10 px-6 pb-8 pt-6 text-center sm:px-8 sm:py-5 lg:py-6">
             <MonogramCM light className="mx-auto h-14 w-16 sm:h-16 sm:w-20 lg:h-20 lg:w-24" />
 
             <p className="mt-1.5 font-script text-3xl leading-none text-[#FAF6EE] sm:mt-2 sm:text-4xl lg:text-5xl">
@@ -74,7 +74,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             </p>
 
             {/* Compte à rebours */}
-            <div className="mx-auto mt-3.5 grid max-w-md grid-cols-4 gap-1.5 sm:mt-4 sm:gap-3">
+            <div className="mx-auto mt-3.5 grid max-w-[300px] grid-cols-4 gap-1.5 sm:mt-4 sm:max-w-md sm:gap-3">
               {[
                 { label: 'Jours', value: timeLeft.days },
                 { label: 'Heures', value: timeLeft.hours },
