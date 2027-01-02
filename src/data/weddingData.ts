@@ -64,7 +64,7 @@ export interface Witness {
 }
 
 export const WEDDING_CONFIG = {
-  coupleNames: 'Camille & Maxence',
+  coupleNames: 'Camille et Maxence',
   coupleInitials: 'C | M',
   dateISO: '2027-09-11T15:00:00+02:00',
   dateDisplay: 'Samedi 11 Septembre 2027',
@@ -349,7 +349,7 @@ export const FAQ_ITEMS = [
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q1',
-    question: 'Quelle a été la toute première destination de voyage de Camille & Maxence ?',
+    question: 'Quelle a été la toute première destination de voyage de Camille et Maxence ?',
     options: ['Rome, Italie', 'Barcelone, Espagne', 'Londres, Royaume-Uni', 'Kyoto, Japon'],
     correctIndex: 1,
     funFact: 'C’est à Barcelone en mai 2018 que tout a commencé, entre tapas et couchers de soleil !',
@@ -368,7 +368,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q3',
-    question: 'Où Camille & Maxence ont-ils voyagé en 2025 ?',
+    question: 'Où Camille et Maxence ont-ils voyagé en 2025 ?',
     options: ['Rome & Sicile', 'Thaïlande', 'Taïwan', 'Corée du Sud'],
     correctIndex: 0,
     funFact: 'Entre Rome et la Sicile en 2025… et c’est là que Maxence a fait sa demande en mariage !',
@@ -404,7 +404,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question: 'Dans quelle ville avons-nous déménagé en février 2027 ?',
     options: ['Versailles', 'Saint-Cyr-l’École', 'Rueil-Malmaison', 'Boulogne-Billancourt'],
     correctIndex: 1,
-    funFact: 'En février 2027, Camille & Maxence ont posé leurs valises à Saint-Cyr-l’École !',
+    funFact: 'En février 2027, Camille et Maxence ont posé leurs valises à Saint-Cyr-l’École !',
   },
   {
     id: 'q5',

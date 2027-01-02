@@ -57,7 +57,7 @@ export function getBotReply(input: string): string {
   }
 
   if (q.includes('bonjour') || q.includes('salut') || q.includes('coucou') || q.includes('merci')) {
-    return `Avec grand plaisir ! N’hésitez pas si vous avez d’autres questions sur le mariage de Camille & Maxence, ou contactez ${WEDDING_CONFIG.contactName} au ${WEDDING_CONFIG.contactPhone}.`;
+    return `Avec grand plaisir ! N’hésitez pas si vous avez d’autres questions sur le mariage de Camille et Maxence, ou contactez ${WEDDING_CONFIG.contactName} au ${WEDDING_CONFIG.contactPhone}.`;
   }
 
   return `Je n’ai pas cette info précise sous la main, mais vous pouvez consulter les onglets Infos Pratiques & Programme, ou contacter ${WEDDING_CONFIG.contactName} au ${WEDDING_CONFIG.contactPhone} !`;

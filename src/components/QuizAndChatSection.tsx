@@ -120,10 +120,10 @@ export const QuizAndChatSection: React.FC = () => {
                 </h2>
                 <p className="mt-2 text-sm text-[#6B5649]">
                   {score === quizQuestions.length
-                    ? 'Bravo ! Vous connaissez Camille & Maxence sur le bout des doigts.'
+                    ? 'Bravo ! Vous connaissez Camille et Maxence sur le bout des doigts.'
                     : score >= 2
-                    ? 'Très beau score ! Vous êtes prêt(e) pour le grand jour à Haverskerque.'
-                    : 'Un petit tour sur notre Carnet de Voyage s’impose avant le 11 septembre !'}
+                      ? 'Très beau score ! Vous êtes prêt(e) pour le grand jour à Haverskerque.'
+                      : 'Un petit tour sur notre Carnet de Voyage s’impose avant le 11 septembre !'}
                 </p>
                 <button
                   type="button"
@@ -219,11 +219,10 @@ export const QuizAndChatSection: React.FC = () => {
                 className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
-                    m.sender === 'user'
+                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${m.sender === 'user'
                       ? 'rounded-br-sm bg-[#B85A3A] text-white'
                       : 'rounded-bl-sm border border-[#E8D5C4] bg-[#FFFDF9] text-[#2C211B]'
-                  }`}
+                    }`}
                 >
                   {m.text}
                 </div>

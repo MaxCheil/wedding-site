@@ -12,7 +12,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
     {
       id: 'welcome',
       sender: 'bot',
-      text: 'Bonjour ! Je suis l’assistant du mariage de Camille & Maxence. Posez-moi une question sur le lieu, les horaires ou les contacts.',
+      text: 'Bonjour ! Je suis l’assistant du mariage de Camille et Maxence. Posez-moi une question sur le lieu, les horaires ou les contacts.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -70,11 +70,10 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
                 className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${
-                    msg.sender === 'user'
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${msg.sender === 'user'
                       ? 'rounded-br-sm bg-[#B85A3A] text-white'
                       : 'rounded-bl-sm border border-[#E8D5C4] bg-[#FFFDF9] text-[#2C211B]'
-                  }`}
+                    }`}
                 >
                   {msg.text}
                 </div>
