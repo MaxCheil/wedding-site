@@ -127,7 +127,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
           <div className="text-sm leading-relaxed text-[#4A2B1D]">
             <strong className="font-semibold text-[#B24F30]">Note importante :</strong> Pour que
             chacun puisse profiter pleinement de la fête, cette journée est prévue entre adultes{' '}
-            <strong className="font-semibold">(sans enfant, sauf impossibilité de garde)</strong>.
+            <strong className="font-semibold">(sans enfant, sauf impossibilité)</strong>.
           </div>
         </div>
       </section>
