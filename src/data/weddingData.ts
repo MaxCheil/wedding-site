@@ -352,16 +352,6 @@ export const ACCOMMODATIONS: Accommodation[] = [
     tag: 'Groupes & Familles',
   },
   {
-    name: 'Au cœur de la lys',
-    category: 'gites',
-    commune: 'Merville (commune voisine)',
-    address: '43 Rue de la Chapelle Guaquière, 59660 Merville',
-    format: 'Chambres d’hôtes / Gîte',
-    priceRange: '~80 € – 120 € / nuit',
-    searchQuery: 'Au cœur de la lys Merville',
-    tag: 'Commune voisine',
-  },
-  {
     name: 'Gîte L’Érable',
     category: 'airbnb',
     commune: 'Haverskerque (proche Ferme d’Hercule)',
@@ -457,7 +447,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q2',
-    question: 'Quelle est la plus grande « sky view » qu’ils aient faite ensemble ?',
+    question: 'Quelle est la plus haute tour qu’ils aient faite ensemble ?',
     options: [
       'The Shard à Londres',
       'Tokyo Skytree au Japon',
@@ -501,7 +491,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'edouard',
     firstName: 'Édouard',
-    lastName: '[Nom]',
+    lastName: 'Gillard',
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 XX XX XX XX',
@@ -510,7 +500,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'romain',
     firstName: 'Romain',
-    lastName: '[Nom]',
+    lastName: 'Fontaine',
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 XX XX XX XX',
@@ -519,7 +509,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'julien',
     firstName: 'Julien',
-    lastName: '[Nom]',
+    lastName: 'Campos Cruz',
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 XX XX XX XX',
@@ -528,7 +518,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'lolita',
     firstName: 'Lolita',
-    lastName: '[Nom]',
+    lastName: 'Perron',
     side: 'bride',
     role: 'Témoin de Camille',
     phone: '06 XX XX XX XX',
@@ -537,7 +527,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'romane',
     firstName: 'Romane',
-    lastName: '[Nom]',
+    lastName: 'Gosse',
     side: 'bride',
     role: 'Témoin de Camille',
     phone: '06 XX XX XX XX',
@@ -546,7 +536,7 @@ export const WITNESSES: Witness[] = [
   {
     id: 'clara',
     firstName: 'Clara',
-    lastName: '[Nom]',
+    lastName: 'Annaert',
     side: 'bride',
     role: 'Témoin de Camille',
     phone: '06 XX XX XX XX',

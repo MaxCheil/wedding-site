@@ -35,7 +35,7 @@ export function getBotReply(input: string): string {
   }
 
   if (q.includes('hotel') || q.includes('dormir') || q.includes('hebergement') || q.includes('gite') || q.includes('airbnb')) {
-    return `Plusieurs gîtes et hôtels sont tout proches d’Haverskerque : Au vert des lys, Gîte Au Clair de la Lys, Au cœur de la lys (Merville), Gîte L’Érable (Airbnb), Les Chambres du Grand-Treille ou La Renaudière Hôtel (Isbergues). Retrouvez toutes les adresses dans Infos Pratiques !`;
+    return `Plusieurs gîtes et hôtels sont tout proches d’Haverskerque : Au vert des lys, Gîte Au Clair de la Lys, Gîte L’Érable (Airbnb), Les Chambres du Grand-Treille ou La Renaudière Hôtel (Isbergues). Retrouvez toutes les adresses dans Infos Pratiques !`;
   }
 
   if (q.includes('rsvp') || q.includes('repon') || q.includes('delai') || q.includes('date limite') || q.includes('quand') || q.includes('+1')) {

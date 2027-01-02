@@ -191,7 +191,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
             {/* Filtres par type */}
             <div className="mt-3 flex flex-wrap gap-1.5">
               {[
-                { id: 'all', label: 'Tous (9)' },
+                { id: 'all', label: `Tous (${ACCOMMODATIONS.length})` },
                 { id: 'gites', label: 'Gîtes & Chambres' },
                 { id: 'airbnb', label: 'Airbnb' },
                 { id: 'hotel', label: 'Hôtel & Secteur' },
