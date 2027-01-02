@@ -120,13 +120,13 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
   {
     id: 'japon',
     country: 'Japon',
-    city: 'Kyoto & Tokyo',
+    city: 'Tokyo, Kyoto & Osaka',
     year: 2019,
     dateLabel: 'Automne 2019',
-    title: 'Érables d’automne à Kyoto',
+    title: 'Entre tradition et modernité',
     memory:
-      'Sous les érables flamboyants de Kiyomizu-dera, entre cérémonies du thé, ryokans traditionnels et nuits électriques dans les ruelles de Shinjuku.',
-    highlight: 'Notre amour pour les couleurs d’automne est né à Kyoto',
+      'Découverte du Japon entre l’effervescence de Tokyo, les temples traditionnels de Kyoto et l’ambiance gourmande d’Osaka.',
+    highlight: 'Un périple inoubliable entre Tokyo, Kyoto et Osaka',
     stampCode: 'JAPAN • KIX',
     coordinates: [135.7681, 35.0116],
     isoNumeric: '392',
