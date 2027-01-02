@@ -339,6 +339,11 @@ export const FAQ_ITEMS = [
     answer:
       'Merci de nous faire parvenir votre réponse avant le 30 juin 2027 directement depuis l’onglet RSVP.',
   },
+  {
+    question: 'Les enfants sont-ils conviés ?',
+    answer:
+      'Afin que chacun puisse profiter pleinement de la journée et de la soirée, le mariage est prévu sans enfant, sauf nécessité.',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

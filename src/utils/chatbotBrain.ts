@@ -42,6 +42,10 @@ export function getBotReply(input: string): string {
     return `Aucun souci ! Vous pouvez préciser votre régime alimentaire et celui de votre +1 directement dans le formulaire RSVP.`;
   }
 
+  if (q.includes('enfant') || q.includes('bebe') || q.includes('gamin') || q.includes('fils') || q.includes('fille')) {
+    return `Afin que chacun puisse profiter pleinement de la journée et de la soirée, le mariage est prévu sans enfant, sauf nécessité.`;
+  }
+
   if (q.includes('temoin') || q.includes('contact') || q.includes('telephone') || q.includes('numero')) {
     const groomNames = WITNESSES.filter((w) => w.side === 'groom')
       .map((w) => w.firstName)
