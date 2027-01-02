@@ -60,7 +60,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             {/* Illustration au trait de La Ferme d'Hercule comme sur le faire-part */}
             <FermeHerculeIllustration className="mx-auto mt-4 w-full max-w-[270px] sm:mt-6 sm:max-w-[330px]" />
 
-            <h1 className="mt-4 font-script text-[2.1rem] leading-tight text-[#FAF6EE] sm:mt-6 sm:text-5xl">
+            <h1 className="mt-4 font-serif text-2xl font-semibold italic tracking-wide text-[#FAF6EE] sm:mt-6 sm:text-4xl">
               Samedi 11 Septembre 2027
             </h1>
 

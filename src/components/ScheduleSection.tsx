@@ -39,7 +39,7 @@ export const ScheduleSection: React.FC = () => {
       {/* Samedi */}
       <div className="mt-10">
         <div className="mb-6 flex items-center justify-between border-b border-[#9E4424]/20 pb-3">
-          <h2 className="font-script text-4xl text-[#9E4424]">
+          <h2 className="font-serif text-3xl font-semibold text-[#9E4424] sm:text-4xl">
             Samedi 11 Septembre
           </h2>
           <span className="hidden rounded-full bg-[#FAF6EE] px-3 py-1 text-xs font-semibold text-[#785545] sm:inline-block">
@@ -75,7 +75,7 @@ export const ScheduleSection: React.FC = () => {
       {/* Dimanche */}
       <div className="mt-12">
         <div className="mb-6 border-b border-[#9E4424]/20 pb-3">
-          <h2 className="font-script text-4xl text-[#9E4424]">
+          <h2 className="font-serif text-3xl font-semibold text-[#9E4424] sm:text-4xl">
             Le Lendemain — Dimanche 12 Septembre
           </h2>
         </div>
