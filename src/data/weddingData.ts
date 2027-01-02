@@ -342,7 +342,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Les enfants sont-ils conviés ?',
     answer:
-      'Pour que chacun puisse profiter pleinement de la fête, cette journée est prévue entre adultes (sans enfant, sauf impossibilité).',
+      'Pour que chacun puisse profiter pleinement de la fête, cette journée est prévue sans enfant (sauf impossibilité).',
   },
 ];
 
