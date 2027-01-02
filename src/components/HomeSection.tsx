@@ -186,17 +186,17 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
               Haverskerque &amp; Alentours
             </span>
             <h3 className="mt-2 font-script text-3xl text-[#4A2B1D]">
-              Infos &amp; Hébergements
+              Infos Pratiques &amp; Contacts
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#785545]">
-              Accès à La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque), parking sur place et hébergements recommandés à proximité.
+              Accès à La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque), parking sur place, FAQ et contacts des témoins.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('info')}
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E4424] hover:underline"
             >
-              Préparer votre séjour <ArrowRight className="h-4 w-4" />
+              Voir les infos pratiques <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
