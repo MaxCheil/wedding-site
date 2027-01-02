@@ -121,9 +121,9 @@ export const QuizAndChatSection: React.FC = () => {
                 <p className="mt-2 text-sm text-[#6B5649]">
                   {score === quizQuestions.length
                     ? 'Bravo ! Vous connaissez Camille et Maxence sur le bout des doigts.'
-                    : score >= 2
+                    : score >= 4
                       ? 'Très beau score ! Vous êtes prêt(e) pour le grand jour à Haverskerque.'
-                      : 'Un petit tour sur notre Carnet de Voyage s’impose avant le 11 septembre !'}
+                      : 'Aïe… révise encore tes classiques avant le jour J ! Un petit tour sur notre Carnet de Voyage s’impose avant le 11 septembre.'}
                 </p>
                 <button
                   type="button"
