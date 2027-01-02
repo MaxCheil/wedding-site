@@ -71,7 +71,7 @@ export interface Witness {
   side: 'groom' | 'bride';
   role: string;
   phone: string;
-  description: string;
+  description?: string;
   photo?: string;
 }
 
@@ -521,7 +521,6 @@ export const WITNESSES: Witness[] = [
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 48 72 65 47',
-    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
   },
   {
     id: 'romain',
@@ -530,7 +529,6 @@ export const WITNESSES: Witness[] = [
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 08 98 32 86',
-    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
   },
   {
     id: 'julien',
@@ -539,7 +537,6 @@ export const WITNESSES: Witness[] = [
     side: 'groom',
     role: 'Témoin de Maxence',
     phone: '06 28 48 36 32',
-    description: 'Description du profil à personnaliser (lien avec le marié, anecdotes, rôle le jour J…).',
   },
   {
     id: 'lolita',
@@ -548,8 +545,6 @@ export const WITNESSES: Witness[] = [
     side: 'bride',
     role: 'Témoin de Camille • Maîtresse de cérémonie',
     phone: '06 02 33 24 34',
-    description:
-      'Témoin de Camille et maîtresse de cérémonie : votre contact privilégié pour coordonner les discours, animations et surprises du jour J.',
   },
   {
     id: 'romane',
@@ -558,7 +553,6 @@ export const WITNESSES: Witness[] = [
     side: 'bride',
     role: 'Témoin de Camille',
     phone: '06 41 67 55 51',
-    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
   },
   {
     id: 'clara',
@@ -567,6 +561,5 @@ export const WITNESSES: Witness[] = [
     side: 'bride',
     role: 'Témoin de Camille',
     phone: '06 76 11 08 35',
-    description: 'Description du profil à personnaliser (lien avec la mariée, anecdotes, rôle le jour J…).',
   },
 ];

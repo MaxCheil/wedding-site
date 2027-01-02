@@ -387,9 +387,11 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                       </div>
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed text-[#785545]">
-                      {witness.description}
-                    </p>
+                    {witness.description && (
+                      <p className="mt-3 text-xs leading-relaxed text-[#785545]">
+                        {witness.description}
+                      </p>
+                    )}
                   </div>
 
                   <div className="mt-4 border-t border-[#E6D9C7]/70 pt-3">
