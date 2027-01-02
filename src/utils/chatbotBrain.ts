@@ -43,7 +43,7 @@ export function getBotReply(input: string): string {
   }
 
   if (q.includes('enfant') || q.includes('bebe') || q.includes('gamin') || q.includes('fils') || q.includes('fille')) {
-    return `Afin que chacun puisse profiter pleinement de la journée et de la soirée, le mariage est prévu sans enfant, sauf impossibilité.`;
+    return `Pour que chacun puisse profiter pleinement de la fête, cette journée est prévue entre adultes (sans enfant, sauf impossibilité de garde).`;
   }
 
   if (q.includes('temoin') || q.includes('contact') || q.includes('telephone') || q.includes('numero')) {
