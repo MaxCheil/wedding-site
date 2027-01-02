@@ -81,7 +81,17 @@ export const WEDDING_CONFIG = {
     'https://script.google.com/macros/s/AKfycbz1HDQTPvYIhNMZR6Q1JbRLR1zeQQhG4oFrnL4YWYDotM-hjN3ACgNaz0mflJorzgWv/exec',
 };
 
-export const TRAVEL_DESTINATIONS: TravelDestination[] = [
+function shufflePhotos(photos?: string[]): string[] | undefined {
+  if (!photos || photos.length <= 1) return photos;
+  const copy = [...photos];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const RAW_TRAVEL_DESTINATIONS: TravelDestination[] = [
   {
     id: 'paris',
     country: 'France',
@@ -294,6 +304,11 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     sceneType: 'taiwan',
   },
 ];
+
+export const TRAVEL_DESTINATIONS: TravelDestination[] = RAW_TRAVEL_DESTINATIONS.map((dest) => ({
+  ...dest,
+  photos: shufflePhotos(dest.photos),
+}));
 
 export const SCHEDULE_SATURDAY: ScheduleEvent[] = [
   {
