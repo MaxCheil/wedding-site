@@ -316,21 +316,20 @@ export const SCHEDULE_SATURDAY: ScheduleEvent[] = [
     title: 'Cérémonie Laïque',
     location: '1990 rue de Merville, 59660 Haverskerque',
     description:
-      'Accueil des invités et échange de nos vœux en plein air, accompagnés de musique et des mots de nos proches.',
+      'On se dit oui devant vous ! Entre discours, musique et anecdotes, préparez les mouchoirs.',
     icon: 'rings',
   },
   {
     time: '16h30',
     title: 'Vin d’Honneur',
-    description:
-      'Cocktail d’automne, spécialités locales et clins d’œil gourmands à nos voyages autour du monde.',
+    description: 'Place à l’apéro ! On trinque tous ensemble.',
     icon: 'wine',
   },
   {
     time: '19h30',
     title: 'Dîner & Soirée Dansante',
     description:
-      'Dîner assis aux couleurs terracotta & automne, suivi de l’ouverture du bal et de la soirée jusqu’au bout de la nuit.',
+      'Un bon repas pour reprendre des forces avant d’enflammer la piste de danse !',
     icon: 'music',
   },
 ];
