@@ -169,7 +169,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                 Nos Témoins
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#785545] sm:text-sm">
-                Une surprise à préparer, un discours, une question logistique ou un covoiturage ?
+                Une surprise à préparer, un discours ou une question logistique ?
                 N’hésitez pas à contacter directement nos témoins !
               </p>
             </div>
