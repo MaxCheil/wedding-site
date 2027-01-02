@@ -337,9 +337,8 @@ export const SCHEDULE_SATURDAY: ScheduleEvent[] = [
 export const SCHEDULE_SUNDAY: ScheduleEvent[] = [
   {
     time: '12h00',
-    title: 'Le Rebond du Lendemain',
-    description:
-      'On prolonge les festivités dès midi autour d’un moment convivial, chaleureux et gourmand tous ensemble.',
+    title: 'Le Rebond',
+    description: 'On prolonge les festivités tous ensemble dès midi !',
     icon: 'sun',
   },
 ];
