@@ -39,7 +39,7 @@ export interface TravelDestination {
 export interface ScheduleEvent {
   time: string;
   title: string;
-  location: string;
+  location?: string;
   description: string;
   icon: 'rings' | 'wine' | 'utensils' | 'music' | 'sun';
 }
@@ -322,7 +322,6 @@ export const SCHEDULE_SATURDAY: ScheduleEvent[] = [
   {
     time: '16h30',
     title: 'Vin d’Honneur',
-    location: 'Jardin & Cour d’Honneur',
     description:
       'Cocktail d’automne, spécialités locales et clins d’œil gourmands à nos voyages autour du monde.',
     icon: 'wine',
@@ -330,7 +329,6 @@ export const SCHEDULE_SATURDAY: ScheduleEvent[] = [
   {
     time: '19h30',
     title: 'Dîner & Soirée Dansante',
-    location: 'Salle de Réception — 1990 rue de Merville',
     description:
       'Dîner assis aux couleurs terracotta & automne, suivi de l’ouverture du bal et de la soirée jusqu’au bout de la nuit.',
     icon: 'music',
@@ -341,7 +339,6 @@ export const SCHEDULE_SUNDAY: ScheduleEvent[] = [
   {
     time: '12h00',
     title: 'Le Rebond du Lendemain',
-    location: '1990 rue de Merville, 59660 Haverskerque',
     description:
       'On prolonge les festivités dès midi autour d’un moment convivial, chaleureux et gourmand tous ensemble.',
     icon: 'sun',

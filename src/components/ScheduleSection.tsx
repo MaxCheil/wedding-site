@@ -60,10 +60,12 @@ export const ScheduleSection: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-serif text-2xl font-semibold text-[#4A2B1D]">{event.title}</h3>
-                  <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B24F30]">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {event.location}
-                  </p>
+                  {event.location && (
+                    <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B24F30]">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {event.location}
+                    </p>
+                  )}
                   <p className="mt-2 text-sm leading-relaxed text-[#785545]">{event.description}</p>
                 </div>
               </div>
@@ -93,10 +95,12 @@ export const ScheduleSection: React.FC = () => {
             </div>
             <div className="flex-1">
               <h3 className="font-serif text-2xl font-semibold text-[#4A2B1D]">{event.title}</h3>
-              <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B24F30]">
-                <MapPin className="h-3.5 w-3.5" />
-                {event.location}
-              </p>
+              {event.location && (
+                <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B24F30]">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {event.location}
+                </p>
+              )}
               <p className="mt-2 text-sm leading-relaxed text-[#785545]">{event.description}</p>
             </div>
           </div>
