@@ -1,10 +1,35 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle2, HelpCircle, MessageCircle, RotateCcw, Send, XCircle } from 'lucide-react';
-import { QUIZ_QUESTIONS } from '../data/weddingData';
+import { QUIZ_QUESTIONS, type QuizQuestion } from '../data/weddingData';
 import { getBotReply, QUICK_CHAT_PROMPTS, type ChatMessage } from '../utils/chatbotBrain';
+
+const QUIZ_TOTAL_QUESTIONS = 6;
+const QUIZ_FIXED_TAIL_COUNT = 2;
+
+function buildQuizSession(
+  questions: QuizQuestion[],
+  totalCount = QUIZ_TOTAL_QUESTIONS,
+  fixedTailCount = QUIZ_FIXED_TAIL_COUNT
+): QuizQuestion[] {
+  if (questions.length <= totalCount) return questions;
+  const splitIdx = Math.max(0, questions.length - fixedTailCount);
+  const pool = [...questions.slice(0, splitIdx)];
+  const tail = questions.slice(splitIdx);
+
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const randomCount = Math.max(0, totalCount - tail.length);
+  return [...pool.slice(0, randomCount), ...tail];
+}
 
 export const QuizAndChatSection: React.FC = () => {
   // Quiz state
+  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>(() =>
+    buildQuizSession(QUIZ_QUESTIONS)
+  );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -20,7 +45,7 @@ export const QuizAndChatSection: React.FC = () => {
   ]);
   const [chatInput, setChatInput] = useState('');
 
-  const currentQuestion = QUIZ_QUESTIONS[currentIdx];
+  const currentQuestion = quizQuestions[currentIdx];
 
   const handleSelectOption = (optionIdx: number) => {
     if (selectedOption !== null) return;
@@ -31,7 +56,7 @@ export const QuizAndChatSection: React.FC = () => {
   };
 
   const handleNextQuestion = () => {
-    if (currentIdx + 1 < QUIZ_QUESTIONS.length) {
+    if (currentIdx + 1 < quizQuestions.length) {
       setCurrentIdx((i) => i + 1);
       setSelectedOption(null);
     } else {
@@ -40,6 +65,7 @@ export const QuizAndChatSection: React.FC = () => {
   };
 
   const resetQuiz = () => {
+    setQuizQuestions(buildQuizSession(QUIZ_QUESTIONS));
     setCurrentIdx(0);
     setSelectedOption(null);
     setScore(0);
@@ -79,7 +105,7 @@ export const QuizAndChatSection: React.FC = () => {
               </span>
               {!finished && (
                 <span className="text-xs font-semibold text-[#6B5649]">
-                  Question {currentIdx + 1} / {QUIZ_QUESTIONS.length}
+                  Question {currentIdx + 1} / {quizQuestions.length}
                 </span>
               )}
             </div>
@@ -90,10 +116,10 @@ export const QuizAndChatSection: React.FC = () => {
                   <Award className="h-8 w-8" />
                 </div>
                 <h2 className="mt-4 font-serif text-3xl font-bold text-[#2C211B]">
-                  Score : {score} / {QUIZ_QUESTIONS.length}
+                  Score : {score} / {quizQuestions.length}
                 </h2>
                 <p className="mt-2 text-sm text-[#6B5649]">
-                  {score === QUIZ_QUESTIONS.length
+                  {score === quizQuestions.length
                     ? 'Bravo ! Vous connaissez Camille & Maxence sur le bout des doigts.'
                     : score >= 2
                     ? 'Très beau score ! Vous êtes prêt(e) pour le grand jour à Haverskerque.'
@@ -160,7 +186,7 @@ export const QuizAndChatSection: React.FC = () => {
                         onClick={handleNextQuestion}
                         className="rounded-full bg-[#9E4424] px-5 py-2 text-xs font-semibold text-[#FAF6EE] transition hover:bg-[#7E341A]"
                       >
-                        {currentIdx + 1 < QUIZ_QUESTIONS.length
+                        {currentIdx + 1 < quizQuestions.length
                           ? 'Question suivante →'
                           : 'Voir mon score'}
                       </button>

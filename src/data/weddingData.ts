@@ -472,6 +472,32 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     funFact: 'Paris est leur port d’attache depuis 2017 avant chaque nouveau départ à l’aventure !',
   },
   {
+    id: 'q7',
+    question: 'Quel est le plat préféré de Maxence ?',
+    options: ['Les sushis', 'Le ramen', 'La pizza napolitaine', 'Le pad thaï'],
+    correctIndex: 1,
+    funFact: 'Grand amateur de cuisine japonaise, Maxence ne résiste jamais à un bon bol de ramen !',
+  },
+  {
+    id: 'q8',
+    question: 'Quel est le plat préféré de Camille ?',
+    options: [
+      'La carbonnade flamande',
+      'Les pâtes à la truffe',
+      'Le risotto aux champignons',
+      'La tartiflette',
+    ],
+    correctIndex: 0,
+    funFact: 'Un grand classique du Nord : la carbonnade flamande reste son plat réconfortant favori !',
+  },
+  {
+    id: 'q9',
+    question: 'Dans quelle ville avons-nous déménagé en février 2027 ?',
+    options: ['Versailles', 'Saint-Cyr-l’École', 'Rueil-Malmaison', 'Boulogne-Billancourt'],
+    correctIndex: 1,
+    funFact: 'En février 2027, Camille & Maxence ont posé leurs valises à Saint-Cyr-l’École !',
+  },
+  {
     id: 'q5',
     question: 'Quelle île ont-ils explorée en 2022 entre cirques volcaniques et lagon turquoise ?',
     options: ['La Corse', 'L’Île de la Réunion', 'La Sicile', 'Taïwan'],
