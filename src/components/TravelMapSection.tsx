@@ -202,11 +202,11 @@ export const TravelMapSection: React.FC = () => {
       {/* En-tête éditorial */}
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#B85A3A]/20 pb-6 md:flex-row md:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B85A3A]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#934227]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B85A3A]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B24F30]">
             <Compass className="h-3.5 w-3.5" />
             Carnet de Voyage • {TRAVEL_DESTINATIONS.length} Escales
           </span>
-          <h1 className="mt-2 font-script text-5xl text-[#9E4424] sm:text-6xl">
+          <h1 className="mt-2 font-script text-5xl text-[#B24F30] sm:text-6xl">
             Notre Périple à Deux
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-[#6B5649] sm:text-base">
@@ -221,7 +221,7 @@ export const TravelMapSection: React.FC = () => {
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Destination précédente"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#934227] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#B24F30] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -232,7 +232,7 @@ export const TravelMapSection: React.FC = () => {
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Destination suivante"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#934227] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B85A3A]/30 bg-[#FFFDF9] text-[#B24F30] shadow-sm transition hover:bg-[#B85A3A] hover:text-white"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -376,7 +376,7 @@ export const TravelMapSection: React.FC = () => {
                           key={`route-${r.id}`}
                           d={r.d}
                           fill="none"
-                          stroke={isActiveRoute ? '#9E4424' : '#934227'}
+                          stroke={isActiveRoute ? '#B24F30' : '#B24F30'}
                           strokeWidth={isActiveRoute ? 2.6 : 1.5}
                           strokeDasharray="5 5"
                           opacity={isActiveRoute ? 0.95 : 0.48}
@@ -441,7 +441,7 @@ export const TravelMapSection: React.FC = () => {
                         )}
                         <circle
                           r={isActive ? 9 : 6.5}
-                          fill={isActive ? '#934227' : '#B85A3A'}
+                          fill={isActive ? '#B24F30' : '#B85A3A'}
                           stroke="#FFFDF9"
                           strokeWidth="2.2"
                         />
@@ -455,7 +455,7 @@ export const TravelMapSection: React.FC = () => {
               {/* Popover Polaroid flottant sur la carte (Desktop & Tablette uniquement, fermable) */}
               {showPopover && (
                 <div
-                  className="absolute z-20 hidden w-72 -translate-x-1/2 rounded-xl border border-[#9E4424]/30 bg-[#FAF6EE]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 md:block"
+                  className="absolute z-20 hidden w-72 -translate-x-1/2 rounded-xl border border-[#B24F30]/30 bg-[#FAF6EE]/95 p-3 shadow-xl backdrop-blur transition-all duration-300 md:block"
                   style={{
                     left: `${popoverLeftPct}%`,
                     top: `${popoverTopPct}%`,
@@ -465,7 +465,7 @@ export const TravelMapSection: React.FC = () => {
                     type="button"
                     onClick={() => setShowPopover(false)}
                     aria-label="Masquer l'étiquette"
-                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#9E4424]/30 bg-[#FAF6EE] text-[#785545] shadow-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#B24F30]/30 bg-[#FAF6EE] text-[#785545] shadow-sm transition hover:bg-[#B24F30] hover:text-[#FAF6EE]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -475,7 +475,7 @@ export const TravelMapSection: React.FC = () => {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#B24F30]">
                           {activeDestination.dateLabel}
                         </span>
                         <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 text-[10px] font-semibold text-[#785545]">
@@ -535,14 +535,14 @@ export const TravelMapSection: React.FC = () => {
             </div>
 
             {/* Card souvenir dédiée sur mobile (sous la carte pour ne rien écraser) */}
-            <div className="border-t border-[#9E4424]/20 bg-[#FAF6EE] p-3.5 md:hidden">
+            <div className="border-t border-[#B24F30]/20 bg-[#FAF6EE] p-3.5 md:hidden">
               <div className="flex items-center gap-3.5">
                 <div className="h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-[#E6D9C7] shadow-sm">
                   <DestinationVisual key={`mob-${activeDestination.id}`} destination={activeDestination} interactive />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#9E4424]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#B24F30]">
                       {activeDestination.dateLabel}
                     </span>
                     <span className="rounded bg-[#F4EDE2] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#785545]">
@@ -591,7 +591,7 @@ export const TravelMapSection: React.FC = () => {
           </div>
 
           {/* Détail du souvenir sélectionné avec Carousel photo interactif */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-[#9E4424]/20 bg-[#FAF6EE] shadow-sm">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[#B24F30]/20 bg-[#FAF6EE] shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="aspect-[4/3] w-full md:col-span-5 md:aspect-auto md:min-h-[240px]">
                 <DestinationVisual
@@ -602,11 +602,11 @@ export const TravelMapSection: React.FC = () => {
               </div>
               <div className="p-6 md:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E4424]">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B24F30]">
                     <Calendar className="h-4 w-4" />
                     {activeDestination.dateLabel} — {activeDestination.country}
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#C66D49]/40 bg-[#9E4424]/10 px-2.5 py-0.5 text-xs font-medium text-[#7E341A]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#C66D49]/40 bg-[#B24F30]/10 px-2.5 py-0.5 text-xs font-medium text-[#7E341A]">
                     <Sparkles className="h-3 w-3" />
                     {activeDestination.title}
                   </span>
@@ -625,7 +625,7 @@ export const TravelMapSection: React.FC = () => {
           <div className="rounded-2xl border border-[#B85A3A]/20 bg-[#FFFDF9]/80 p-5 shadow-sm">
             <div className="mb-5 flex items-center justify-between border-b border-[#E8D5C4] pb-3">
               <div>
-                <h2 className="font-script text-3xl text-[#9E4424]">
+                <h2 className="font-script text-3xl text-[#B24F30]">
                   Notre Ligne du Temps
                 </h2>
                 <p className="text-xs text-[#6B5649]">
@@ -650,7 +650,7 @@ export const TravelMapSection: React.FC = () => {
                     <span
                       className={`absolute -left-[21px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#FFFDF9] transition ${
                         isActive
-                          ? 'scale-125 bg-[#934227] ring-4 ring-[#B85A3A]/25'
+                          ? 'scale-125 bg-[#B24F30] ring-4 ring-[#B85A3A]/25'
                           : 'bg-[#DFB397] group-hover:bg-[#B85A3A]'
                       }`}
                     />
@@ -670,7 +670,7 @@ export const TravelMapSection: React.FC = () => {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-bold text-[#B85A3A]">{dest.year}</span>
-                          <span className="rounded border border-dashed border-[#B85A3A]/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#934227]">
+                          <span className="rounded border border-dashed border-[#B85A3A]/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#B24F30]">
                             {dest.stampCode}
                           </span>
                         </div>

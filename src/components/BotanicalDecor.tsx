@@ -51,7 +51,7 @@ export const DestinationVisual: React.FC<{
             type="button"
             onClick={handlePrev}
             aria-label="Photo précédente"
-            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#9E4424] shadow-md backdrop-blur-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#B24F30] shadow-md backdrop-blur-sm transition hover:bg-[#B24F30] hover:text-[#FAF6EE]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -59,7 +59,7 @@ export const DestinationVisual: React.FC<{
             type="button"
             onClick={handleNext}
             aria-label="Photo suivante"
-            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#9E4424] shadow-md backdrop-blur-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#FAF6EE]/90 text-[#B24F30] shadow-md backdrop-blur-sm transition hover:bg-[#B24F30] hover:text-[#FAF6EE]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -90,7 +90,7 @@ export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({
   light = false,
   className = '',
 }) => {
-  const color = light ? '#FAF6EE' : '#9E4424';
+  const color = light ? '#FAF6EE' : '#B24F30';
   const fillText = light ? '#FAF6EE' : '#4A2B1D';
 
   // Brin fin à petites aiguilles/feuilles (haut-gauche et bas-droite du faire-part)
@@ -166,7 +166,7 @@ export const MonogramCM: React.FC<{ light?: boolean; className?: string }> = ({
 };
 
 export const BotanicalFrame: React.FC<{ light?: boolean }> = ({ light = true }) => {
-  const color = light ? '#FAF6EE' : '#9E4424';
+  const color = light ? '#FAF6EE' : '#B24F30';
   const leafPairs = Array.from({ length: 14 });
   const sidePairs = Array.from({ length: 10 });
 
@@ -280,7 +280,7 @@ export const BotanicalDivider: React.FC<{ light?: boolean; className?: string }>
   light = false,
   className = '',
 }) => {
-  const stroke = light ? '#FAF6EE' : '#9E4424';
+  const stroke = light ? '#FAF6EE' : '#B24F30';
   return (
     <svg viewBox="0 0 180 28" fill="none" aria-hidden="true" className={className}>
       <line x1="20" y1="14" x2="160" y2="14" stroke={stroke} strokeWidth="1" opacity="0.7" />
@@ -423,7 +423,7 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
           <path d="M92 128 L99 36 L106 128 Z" fill={palette.accent} />
           <path d="M114 128 L120 48 L126 128 Z" fill={palette.accent} opacity="0.9" />
           <path d="M134 128 L139 62 L144 128 Z" fill={palette.accent} opacity="0.8" />
-          <rect x="66" y="122" width="84" height="43" fill="#934227" opacity="0.85" />
+          <rect x="66" y="122" width="84" height="43" fill="#B24F30" opacity="0.85" />
           <circle cx="99" cy="34" r="3" fill="#C99342" />
         </>
       )}
@@ -469,7 +469,7 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
           <path d="M0 126 L56 64 L106 112 L152 54 L215 126 Z" fill="#5E715B" opacity="0.82" />
           <path d="M90 126 L152 54 L240 126 Z" fill="#475A44" opacity="0.7" />
           {/* Volcan lueur chaude */}
-          <path d="M148 58 L152 54 L156 58" stroke="#9E4424" strokeWidth="2.5" />
+          <path d="M148 58 L152 54 L156 58" stroke="#B24F30" strokeWidth="2.5" />
           {/* Cascade */}
           <path d="M56 76 Q58 100 54 124" stroke="#FAF6EE" strokeWidth="2.5" opacity="0.85" fill="none" />
         </>
@@ -499,7 +499,7 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
           <rect x="62" y="96" width="60" height="5" fill={palette.accent} />
           <rect x="68" y="88" width="7" height="52" fill={palette.accent} />
           <rect x="109" y="88" width="7" height="52" fill={palette.accent} />
-          <rect x="0" y="136" width="240" height="29" fill="#934227" opacity="0.22" />
+          <rect x="0" y="136" width="240" height="29" fill="#B24F30" opacity="0.22" />
           {/* Feuilles d'érable */}
           <circle cx="32" cy="46" r="14" fill="#B85A3A" opacity="0.7" />
           <circle cx="48" cy="36" r="10" fill="#C99342" opacity="0.7" />
@@ -584,7 +584,7 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
       {/* Intérieur de la cour (clippé sous l'arche) */}
       <g clipPath="url(#ferme-arch-interior)">
         {/* Bâtiment principal du fond */}
-        <polygon points="88,166 102,140 258,140 272,166" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        <polygon points="88,166 102,140 258,140 272,166" stroke={stroke} strokeWidth="1" fill="#B24F30" />
         {/* Tuiles du toit principal */}
         {Array.from({ length: 22 }, (_, i) => {
           const x = 104 + i * 7;
@@ -602,11 +602,11 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
           );
         })}
         {/* Cheminées */}
-        <rect x="134" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
-        <rect x="218" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+        <rect x="134" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#B24F30" />
+        <rect x="218" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#B24F30" />
 
         {/* Façade du bâtiment principal */}
-        <rect x="92" y="166" width="176" height="34" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        <rect x="92" y="166" width="176" height="34" stroke={stroke} strokeWidth="1" fill="#B24F30" />
         {/* Fenêtres et portes de la façade */}
         {[106, 126, 198, 218, 238].map((wx) => (
           <g key={`win-${wx}`}>
@@ -620,20 +620,20 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
         <rect x="254" y="174" width="10" height="26" stroke={stroke} strokeWidth="0.85" />
 
         {/* Aile gauche en perspective */}
-        <polygon points="72,146 98,162 98,204 72,220" stroke={stroke} strokeWidth="1" fill="#9E4424" />
-        <polygon points="72,146 98,162 94,140 72,126" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+        <polygon points="72,146 98,162 98,204 72,220" stroke={stroke} strokeWidth="1" fill="#B24F30" />
+        <polygon points="72,146 98,162 94,140 72,126" stroke={stroke} strokeWidth="0.9" fill="#B24F30" />
         <path d="M78 214 L78 192 Q84 186 90 192 L90 208" stroke={stroke} strokeWidth="0.8" />
 
         {/* Aile droite en perspective */}
-        <polygon points="288,146 262,162 262,204 288,220" stroke={stroke} strokeWidth="1" fill="#9E4424" />
-        <polygon points="288,146 262,162 266,140 288,126" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+        <polygon points="288,146 262,162 262,204 288,220" stroke={stroke} strokeWidth="1" fill="#B24F30" />
+        <polygon points="288,146 262,162 266,140 288,126" stroke={stroke} strokeWidth="0.9" fill="#B24F30" />
 
         {/* Pelouse centrale */}
         <polygon
           points="106,204 254,204 268,232 92,232"
           stroke={stroke}
           strokeWidth="1"
-          fill="#9E4424"
+          fill="#B24F30"
         />
         <polygon
           points="112,208 248,208 259,228 101,228"
@@ -663,7 +663,7 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
                C238 172, 240 157, 229 151
                C232 139, 221 129, 207 130
                C205 120, 195 112, 180 112 Z"
-            fill="#9E4424"
+            fill="#B24F30"
             stroke={stroke}
             strokeWidth="1.2"
             strokeLinejoin="round"
@@ -774,7 +774,7 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
           {/* Pot */}
           <polygon
             points="-13,0 13,0 9,26 -9,26"
-            fill="#9E4424"
+            fill="#B24F30"
             stroke={stroke}
             strokeWidth="1.15"
             strokeLinejoin="round"
@@ -785,14 +785,14 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
             width="30"
             height="5"
             rx="1"
-            fill="#9E4424"
+            fill="#B24F30"
             stroke={stroke}
             strokeWidth="1.15"
           />
           {/* Feuillage */}
           <path
             d="M-16 -4 C-20 -13, -12 -18, -5 -13 C-2 -22, 6 -22, 8 -13 C15 -18, 21 -12, 16 -4 Z"
-            fill="#9E4424"
+            fill="#B24F30"
             stroke={stroke}
             strokeWidth="1"
           />
@@ -804,7 +804,7 @@ export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
             { cx: 0, cy: -12, r: 5.5 },
           ].map((b, idx) => (
             <g key={`bloom-${px}-${idx}`}>
-              <circle cx={b.cx} cy={b.cy} r={b.r} fill="#9E4424" stroke={stroke} strokeWidth="0.95" />
+              <circle cx={b.cx} cy={b.cy} r={b.r} fill="#B24F30" stroke={stroke} strokeWidth="0.95" />
               <circle cx={b.cx - 2} cy={b.cy - 1.5} r="1.4" stroke={stroke} strokeWidth="0.65" />
               <circle cx={b.cx + 2} cy={b.cy - 1} r="1.4" stroke={stroke} strokeWidth="0.65" />
               <circle cx={b.cx} cy={b.cy + 2} r="1.4" stroke={stroke} strokeWidth="0.65" />

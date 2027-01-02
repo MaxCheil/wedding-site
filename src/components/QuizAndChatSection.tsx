@@ -86,7 +86,7 @@ export const QuizAndChatSection: React.FC = () => {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center">
-        <h1 className="font-script text-5xl text-[#9E4424] sm:text-6xl">
+        <h1 className="font-script text-5xl text-[#B24F30] sm:text-6xl">
           Quiz et Mini-Chatbot
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-sm text-[#785545] sm:text-base">
@@ -99,7 +99,7 @@ export const QuizAndChatSection: React.FC = () => {
         <div className="flex flex-col justify-between rounded-2xl border border-[#B85A3A]/20 bg-[#FFFDF9] p-6 shadow-sm sm:p-8">
           <div>
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B85A3A]/10 px-3 py-1 text-xs font-semibold text-[#934227]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B85A3A]/10 px-3 py-1 text-xs font-semibold text-[#B24F30]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 Quiz Voyage &amp; Mariage
               </span>
@@ -128,7 +128,7 @@ export const QuizAndChatSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={resetQuiz}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#B85A3A] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#934227]"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#B85A3A] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B24F30]"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Rejouer le Quiz
@@ -152,7 +152,7 @@ export const QuizAndChatSection: React.FC = () => {
                       if (isCorrect) {
                         style = 'border-[#5E715B] bg-[#5E715B]/15 font-semibold text-[#2E3D2C]';
                       } else if (isPicked) {
-                        style = 'border-[#934227] bg-[#934227]/10 text-[#934227]';
+                        style = 'border-[#B24F30] bg-[#B24F30]/10 text-[#B24F30]';
                       } else {
                         style = 'border-[#E8D5C4] bg-[#FAF5EE]/40 text-[#6B5649] opacity-65';
                       }
@@ -169,7 +169,7 @@ export const QuizAndChatSection: React.FC = () => {
                         <span>{option}</span>
                         {showResult && isCorrect && <CheckCircle2 className="h-4 w-4 text-[#5E715B]" />}
                         {showResult && isPicked && !isCorrect && (
-                          <XCircle className="h-4 w-4 text-[#934227]" />
+                          <XCircle className="h-4 w-4 text-[#B24F30]" />
                         )}
                       </button>
                     );
@@ -178,13 +178,13 @@ export const QuizAndChatSection: React.FC = () => {
 
                 {selectedOption !== null && (
                   <div className="mt-5 rounded-xl border border-[#DFB397] bg-[#F4EAE0]/70 p-4 text-xs leading-relaxed text-[#4A372D]">
-                    <strong className="text-[#934227]">Le saviez-vous ?</strong>{' '}
+                    <strong className="text-[#B24F30]">Le saviez-vous ?</strong>{' '}
                     {currentQuestion.funFact}
                     <div className="mt-3">
                       <button
                         type="button"
                         onClick={handleNextQuestion}
-                        className="rounded-full bg-[#9E4424] px-5 py-2 text-xs font-semibold text-[#FAF6EE] transition hover:bg-[#7E341A]"
+                        className="rounded-full bg-[#B24F30] px-5 py-2 text-xs font-semibold text-[#FAF6EE] transition hover:bg-[#7E341A]"
                       >
                         {currentIdx + 1 < quizQuestions.length
                           ? 'Question suivante →'
@@ -199,8 +199,8 @@ export const QuizAndChatSection: React.FC = () => {
         </div>
 
         {/* Chatbot Intégré */}
-        <div className="flex h-[500px] flex-col overflow-hidden rounded-2xl border border-[#9E4424]/25 bg-[#FAF6EE] shadow-sm">
-          <div className="flex items-center gap-3 bg-[#9E4424] px-5 py-4 text-[#FAF6EE]">
+        <div className="flex h-[500px] flex-col overflow-hidden rounded-2xl border border-[#B24F30]/25 bg-[#FAF6EE] shadow-sm">
+          <div className="flex items-center gap-3 bg-[#B24F30] px-5 py-4 text-[#FAF6EE]">
             <MessageCircle className="h-5 w-5 text-[#FAF6EE]/85" />
             <div>
               <h2 className="font-serif text-xl font-semibold leading-none">
@@ -236,7 +236,7 @@ export const QuizAndChatSection: React.FC = () => {
                 key={prompt}
                 type="button"
                 onClick={() => handleSendChat(prompt)}
-                className="rounded-full border border-[#B85A3A]/30 bg-[#FAF5EE] px-3 py-1 text-xs font-medium text-[#934227] transition hover:bg-[#B85A3A] hover:text-white"
+                className="rounded-full border border-[#B85A3A]/30 bg-[#FAF5EE] px-3 py-1 text-xs font-medium text-[#B24F30] transition hover:bg-[#B85A3A] hover:text-white"
               >
                 {prompt}
               </button>
@@ -260,7 +260,7 @@ export const QuizAndChatSection: React.FC = () => {
             <button
               type="submit"
               aria-label="Envoyer le message"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#B85A3A] text-white transition hover:bg-[#934227]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#B85A3A] text-white transition hover:bg-[#B24F30]"
             >
               <Send className="h-4 w-4" />
             </button>

@@ -100,7 +100,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
               <button
                 type="button"
                 onClick={() => onNavigate('rsvp')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#FAF6EE] px-5 py-2 text-xs font-bold text-[#9E4424] shadow-md transition hover:bg-white sm:px-6 sm:py-2.5 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FAF6EE] px-5 py-2 text-xs font-bold text-[#B24F30] shadow-md transition hover:bg-white sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 <Heart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Confirmer ma présence (RSVP)
@@ -122,7 +122,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#9E4424]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#B24F30]">
               Notre Histoire en {TRAVEL_DESTINATIONS.length} Escales
             </span>
             <h2 className="mt-1 font-script text-4xl text-[#4A2B1D] sm:text-5xl">
@@ -132,7 +132,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
           <button
             type="button"
             onClick={() => onNavigate('travel')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E4424] transition hover:text-[#7E341A]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B24F30] transition hover:text-[#7E341A]"
           >
             Ouvrir la carte interactive
             <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
                 <DestinationVisual destination={dest} />
               </div>
               <div className="mt-2 px-0.5">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#9E4424]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#B24F30]">
                   {dest.year}
                 </div>
                 <div className="truncate font-serif text-base font-semibold text-[#4A2B1D]">
@@ -169,7 +169,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
         {/* Cartes d'accès rapide dans le style ivoire + terracotta du faire-part */}
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="fairepart-ivory rounded-2xl p-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9E4424]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B24F30]">
               <Calendar className="h-3.5 w-3.5" />
               11 &amp; 12 Septembre 2027
             </span>
@@ -180,14 +180,14 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             <button
               type="button"
               onClick={() => onNavigate('schedule')}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E4424] hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B24F30] hover:underline"
             >
               Voir les horaires <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
           <div className="fairepart-ivory rounded-2xl p-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#9E4424]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#B24F30]">
               Haverskerque &amp; Alentours
             </span>
             <h3 className="mt-2 font-script text-3xl text-[#4A2B1D]">
@@ -199,7 +199,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             <button
               type="button"
               onClick={() => onNavigate('info')}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E4424] hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B24F30] hover:underline"
             >
               Voir les infos pratiques <ArrowRight className="h-4 w-4" />
             </button>
@@ -219,7 +219,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
               <button
                 type="button"
                 onClick={onOpenChat}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF6EE] px-4 py-2 text-xs font-bold text-[#9E4424] transition hover:bg-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF6EE] px-4 py-2 text-xs font-bold text-[#B24F30] transition hover:bg-white"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 Ouvrir le Chatbot

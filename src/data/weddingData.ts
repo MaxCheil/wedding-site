@@ -96,7 +96,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     coordinates: [2.3522, 48.8566],
     isoNumeric: '250',
     rotation: -1.5,
-    palette: { sky: '#F5E0CC', accent: '#9E4424', detail: '#C99342' },
+    palette: { sky: '#F5E0CC', accent: '#B24F30', detail: '#C99342' },
     sceneType: 'paris',
   },
   {
@@ -167,7 +167,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     isoNumeric: '638',
     photos: ['/photos/reunion.jpg', '/photos/reunion-2.jpg', '/photos/reunion-3.jpeg'],
     rotation: -2.2,
-    palette: { sky: '#F4D8C2', accent: '#5E715B', detail: '#9E4424' },
+    palette: { sky: '#F4D8C2', accent: '#5E715B', detail: '#B24F30' },
     sceneType: 'reunion',
   },
   {
@@ -249,7 +249,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     isoNumeric: '380',
     photos: ['/photos/italie-1.jpg', '/photos/italie-2.jpg'],
     rotation: -2,
-    palette: { sky: '#F6DEC8', accent: '#934227', detail: '#5E715B' },
+    palette: { sky: '#F6DEC8', accent: '#B24F30', detail: '#5E715B' },
     sceneType: 'italy',
   },
   {
@@ -275,7 +275,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
       '/photos/taiwan-7.jpeg',
     ],
     rotation: 1.5,
-    palette: { sky: '#EBD3C0', accent: '#934227', detail: '#C99342' },
+    palette: { sky: '#EBD3C0', accent: '#B24F30', detail: '#C99342' },
     sceneType: 'taiwan',
   },
 ];

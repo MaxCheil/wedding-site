@@ -42,7 +42,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
       {isOpen ? (
         <div className="flex h-[460px] w-[340px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#B85A3A]/30 bg-[#FFFDF9] shadow-2xl">
           {/* Header */}
-          <div className="flex items-center justify-between bg-[#9E4424] px-4 py-3 text-[#FAF6EE]">
+          <div className="flex items-center justify-between bg-[#B24F30] px-4 py-3 text-[#FAF6EE]">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF6EE]/20">
                 <Sparkles className="h-4 w-4 text-[#FAF6EE]" />
@@ -89,7 +89,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
                 key={prompt}
                 type="button"
                 onClick={() => sendMessage(prompt)}
-                className="shrink-0 rounded-full border border-[#B85A3A]/30 bg-[#FAF5EE] px-2.5 py-1 text-[11px] font-medium text-[#934227] transition hover:bg-[#B85A3A] hover:text-white"
+                className="shrink-0 rounded-full border border-[#B85A3A]/30 bg-[#FAF5EE] px-2.5 py-1 text-[11px] font-medium text-[#B24F30] transition hover:bg-[#B85A3A] hover:text-white"
               >
                 {prompt}
               </button>
@@ -114,7 +114,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
             <button
               type="submit"
               aria-label="Envoyer"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#B85A3A] text-white transition hover:bg-[#934227]"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#B85A3A] text-white transition hover:bg-[#B24F30]"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -125,7 +125,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ isOpen, onToggle }
           type="button"
           onClick={() => onToggle(true)}
           aria-label="Ouvrir le mini-chatbot"
-          className="group flex items-center gap-2.5 rounded-full bg-[#9E4424] px-4 py-3 text-sm font-semibold text-[#FAF6EE] shadow-xl transition hover:scale-105 hover:bg-[#7E341A]"
+          className="group flex items-center gap-2.5 rounded-full bg-[#B24F30] px-4 py-3 text-sm font-semibold text-[#FAF6EE] shadow-xl transition hover:scale-105 hover:bg-[#7E341A]"
         >
           <MessageCircle className="h-5 w-5" />
           <span className="hidden sm:inline">Questions ?</span>

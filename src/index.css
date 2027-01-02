@@ -18,7 +18,7 @@
   --color-ivory: #FAF6EE;
   --color-card: #FCF9F2;
   --color-sand: #E6D9C7;
-  --color-terracotta: #9E4424;
+  --color-terracotta: #B24F30;
   --color-terracotta-dark: #7E341A;
   --color-terracotta-light: #C66D49;
   --color-ink: #4A2B1D;
@@ -52,7 +52,7 @@
 
 /* Cadre carte faire-part terracotta avec texture papier */
 .fairepart-terracotta {
-  background-color: #9E4424;
+  background-color: #B24F30;
   background-image:
     radial-gradient(at 20% 15%, rgba(250, 246, 238, 0.08) 0px, transparent 55%),
     radial-gradient(at 80% 85%, rgba(74, 43, 29, 0.18) 0px, transparent 60%),
@@ -121,5 +121,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9E4424;
+  background: #B24F30;
 }

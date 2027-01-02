@@ -51,12 +51,12 @@ export function App() {
   return (
     <div className="bg-parchment-texture flex min-h-screen flex-col overflow-x-hidden text-[#4A2B1D]">
       {/* Barre de navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#9E4424]/15 bg-[#FAF6EE]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#B24F30]/15 bg-[#FAF6EE]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="text-left font-serif text-base font-bold tracking-wide text-[#9E4424] transition hover:opacity-80 sm:text-xl"
+            className="text-left font-serif text-base font-bold tracking-wide text-[#B24F30] transition hover:opacity-80 sm:text-xl"
           >
             CAMILLE &amp; MAXENCE <span className="font-normal text-[#C66D49]">•</span>{' '}
             <span className="text-sm font-semibold text-[#4A2B1D] sm:text-base">
@@ -74,12 +74,12 @@ export function App() {
                   type="button"
                   onClick={() => navigate(item.id)}
                   className={`relative py-1 text-sm font-medium transition ${
-                    isActive ? 'text-[#9E4424]' : 'text-[#4A2B1D] hover:text-[#9E4424]'
+                    isActive ? 'text-[#B24F30]' : 'text-[#4A2B1D] hover:text-[#B24F30]'
                   }`}
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#9E4424]" />
+                    <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#B24F30]" />
                   )}
                 </button>
               );
@@ -90,7 +90,7 @@ export function App() {
               className={`rounded-xl px-5 py-2 text-sm font-semibold transition ${
                 activePage === 'rsvp'
                   ? 'bg-[#7E341A] text-[#FAF6EE] shadow-sm'
-                  : 'bg-[#9E4424] text-[#FAF6EE] hover:bg-[#7E341A]'
+                  : 'bg-[#B24F30] text-[#FAF6EE] hover:bg-[#7E341A]'
               }`}
             >
               RSVP
@@ -119,7 +119,7 @@ export function App() {
                   onClick={() => navigate(item.id)}
                   className={`rounded-xl px-4 py-2.5 text-left text-sm font-medium transition ${
                     activePage === item.id
-                      ? 'bg-[#F4EAE0] font-semibold text-[#934227]'
+                      ? 'bg-[#F4EAE0] font-semibold text-[#B24F30]'
                       : 'text-[#4A372D] hover:bg-[#FAF5EE]'
                   }`}
                 >
@@ -129,7 +129,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigate('rsvp')}
-                className="mt-1 rounded-xl bg-[#9E4424] px-4 py-3 text-center text-sm font-semibold text-[#FAF6EE]"
+                className="mt-1 rounded-xl bg-[#B24F30] px-4 py-3 text-center text-sm font-semibold text-[#FAF6EE]"
               >
                 RSVP &amp; Confirmation
               </button>
@@ -159,9 +159,9 @@ export function App() {
       </main>
 
       {/* Pied de page */}
-      <footer className="border-t border-[#9E4424]/15 bg-[#FAF6EE] px-4 py-8 text-center text-xs text-[#785545]">
+      <footer className="border-t border-[#B24F30]/15 bg-[#FAF6EE] px-4 py-8 text-center text-xs text-[#785545]">
         <div className="mx-auto max-w-5xl space-y-1.5">
-          <div className="font-script text-3xl text-[#9E4424]">
+          <div className="font-script text-3xl text-[#B24F30]">
             {WEDDING_CONFIG.coupleNames}
           </div>
           <p className="font-serif text-sm font-semibold text-[#4A2B1D]">

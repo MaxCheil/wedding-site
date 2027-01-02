@@ -45,7 +45,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
     <section className="px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
-          <h1 className="font-script text-5xl text-[#9E4424] sm:text-6xl">
+          <h1 className="font-script text-5xl text-[#B24F30] sm:text-6xl">
             Informations Pratiques
           </h1>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-[#785545] sm:text-base">
@@ -58,7 +58,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Colonne 1 : Venir sur place */}
           <div className="fairepart-ivory flex flex-col rounded-2xl p-6">
-            <h2 className="font-serif text-2xl font-semibold text-[#9E4424]">Venir sur Place</h2>
+            <h2 className="font-serif text-2xl font-semibold text-[#B24F30]">Venir sur Place</h2>
 
             <div className="relative mt-4 overflow-hidden rounded-xl border border-[#E6D9C7] bg-[#F4EDE2]">
               <svg viewBox="0 0 320 120" className="h-28 w-full" aria-hidden="true">
@@ -67,22 +67,22 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                 <path d="M35 120 Q130 50 280 20" stroke="#FAF6EE" strokeWidth="4" fill="none" />
                 <path d="M0 40 Q120 45 320 95" stroke="#E6D9C7" strokeWidth="3" fill="none" />
                 <g transform="translate(178, 52)">
-                  <circle r="14" fill="#9E4424" opacity="0.2" />
-                  <circle r="7" fill="#9E4424" stroke="#FAF6EE" strokeWidth="2" />
+                  <circle r="14" fill="#B24F30" opacity="0.2" />
+                  <circle r="7" fill="#B24F30" stroke="#FAF6EE" strokeWidth="2" />
                 </g>
               </svg>
               <a
                 href="https://maps.google.com/?q=1990+rue+de+Merville,59660+Haverskerque,France"
                 target="_blank"
                 rel="noreferrer"
-                className="absolute bottom-2 right-2 rounded-lg bg-[#FAF6EE]/95 px-2.5 py-1 text-[11px] font-semibold text-[#9E4424] shadow-sm transition hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+                className="absolute bottom-2 right-2 rounded-lg bg-[#FAF6EE]/95 px-2.5 py-1 text-[11px] font-semibold text-[#B24F30] shadow-sm transition hover:bg-[#B24F30] hover:text-[#FAF6EE]"
               >
                 Ouvrir Google Maps ↗
               </a>
             </div>
 
             <p className="mt-3 flex items-start gap-1.5 text-sm font-semibold text-[#4A2B1D]">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9E4424]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B24F30]" />
               <span>
                 {WEDDING_CONFIG.venueTitle}
                 <br />
@@ -94,26 +94,26 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
 
             <div className="mt-4 space-y-2.5">
               <div className="flex items-center gap-3 rounded-xl border border-[#E6D9C7] bg-[#F4EDE2]/60 px-3.5 py-2.5 text-sm">
-                <Train className="h-4 w-4 shrink-0 text-[#9E4424]" />
+                <Train className="h-4 w-4 shrink-0 text-[#B24F30]" />
                 <span>
                   <strong>Train :</strong> Hazebrouck (15 min) / Lille (40 min)
                 </span>
               </div>
               <div className="flex items-center gap-3 rounded-xl border border-[#E6D9C7] bg-[#F4EDE2]/60 px-3.5 py-2.5 text-sm">
-                <Plane className="h-4 w-4 shrink-0 text-[#9E4424]" />
+                <Plane className="h-4 w-4 shrink-0 text-[#B24F30]" />
                 <span>
                   <strong>Avion :</strong> Lille-Lesquin (45 min)
                 </span>
               </div>
               <div className="flex items-center gap-3 rounded-xl border border-[#E6D9C7] bg-[#F4EDE2]/60 px-3.5 py-2.5 text-sm">
-                <Car className="h-4 w-4 shrink-0 text-[#9E4424]" />
+                <Car className="h-4 w-4 shrink-0 text-[#B24F30]" />
                 <span>
                   <strong>Voiture :</strong> A25, parking sur place
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl bg-[#9E4424] p-3.5 text-xs leading-relaxed text-[#FAF6EE]">
+            <div className="mt-4 rounded-xl bg-[#B24F30] p-3.5 text-xs leading-relaxed text-[#FAF6EE]">
               <strong>Horaires clés :</strong> Samedi 11 septembre à <strong>15h00</strong> pour la
               cérémonie laïque.
             </div>
@@ -121,7 +121,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
 
           {/* Colonne 2 : Questions Fréquentes (FAQ) */}
           <div className="fairepart-ivory flex flex-col rounded-2xl p-6">
-            <h2 className="font-serif text-2xl font-semibold text-[#9E4424]">
+            <h2 className="font-serif text-2xl font-semibold text-[#B24F30]">
               Questions Fréquentes
             </h2>
 
@@ -140,7 +140,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#9E4424] transition-transform ${
+                        className={`h-4 w-4 shrink-0 text-[#B24F30] transition-transform ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -161,11 +161,11 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
         <div className="fairepart-ivory mt-8 rounded-2xl p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E4424]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B24F30]">
                 <Users className="h-4 w-4" />
                 <span>Contacts &amp; Équipe du Jour J</span>
               </div>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#9E4424] sm:text-3xl">
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#B24F30] sm:text-3xl">
                 Nos Témoins
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#785545] sm:text-sm">
@@ -186,7 +186,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                   onClick={() => setWitnessFilter(tab.id as WitnessFilter)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     witnessFilter === tab.id
-                      ? 'bg-[#9E4424] text-[#FAF6EE]'
+                      ? 'bg-[#B24F30] text-[#FAF6EE]'
                       : 'bg-[#F4EDE2] text-[#785545] hover:bg-[#E6D9C7]'
                   }`}
                 >
@@ -202,12 +202,12 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
               const badgeClass =
                 witness.side === 'groom'
                   ? 'bg-[#1E334B]/10 text-[#1E334B]'
-                  : 'bg-[#9E4424]/10 text-[#9E4424]';
+                  : 'bg-[#B24F30]/10 text-[#B24F30]';
 
               return (
                 <article
                   key={witness.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E6D9C7] bg-[#FCF9F2] p-4 transition hover:border-[#9E4424]/45"
+                  className="flex flex-col justify-between rounded-xl border border-[#E6D9C7] bg-[#FCF9F2] p-4 transition hover:border-[#B24F30]/45"
                 >
                   <div>
                     <div className="flex items-center gap-3.5">
@@ -219,7 +219,7 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                         />
                       ) : (
                         <div
-                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#E6D9C7] bg-[#F4EDE2] font-serif text-lg font-bold text-[#9E4424]"
+                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#E6D9C7] bg-[#F4EDE2] font-serif text-lg font-bold text-[#B24F30]"
                           aria-hidden="true"
                         >
                           {getWitnessInitials(witness)}
@@ -249,14 +249,14 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
                     {telHref ? (
                       <a
                         href={telHref}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6D9C7] bg-[#F4EDE2]/70 px-3 py-2 text-xs font-semibold text-[#9E4424] transition hover:border-[#9E4424] hover:bg-[#9E4424] hover:text-[#FAF6EE]"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6D9C7] bg-[#F4EDE2]/70 px-3 py-2 text-xs font-semibold text-[#B24F30] transition hover:border-[#B24F30] hover:bg-[#B24F30] hover:text-[#FAF6EE]"
                       >
                         <Phone className="h-3.5 w-3.5" />
                         <span>{witness.phone}</span>
                       </a>
                     ) : (
                       <div className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#E6D9C7] bg-[#F4EDE2]/50 px-3 py-2 text-xs font-medium text-[#785545]">
-                        <Phone className="h-3.5 w-3.5 text-[#9E4424]" />
+                        <Phone className="h-3.5 w-3.5 text-[#B24F30]" />
                         <span>{witness.phone}</span>
                       </div>
                     )}
@@ -269,13 +269,13 @@ export const PracticalInfoSection: React.FC<{ onOpenChat: () => void }> = ({ onO
 
         {/* Bannière contacts */}
         <div className="fairepart-ivory mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl px-5 py-4 text-center text-sm text-[#4A2B1D]">
-          <MessageCircle className="h-4 w-4 text-[#9E4424]" />
+          <MessageCircle className="h-4 w-4 text-[#B24F30]" />
           <span>
             Une question ?{' '}
             <button
               type="button"
               onClick={onOpenChat}
-              className="font-semibold text-[#9E4424] underline decoration-[#9E4424]/50 underline-offset-4 hover:text-[#7E341A]"
+              className="font-semibold text-[#B24F30] underline decoration-[#B24F30]/50 underline-offset-4 hover:text-[#7E341A]"
             >
               Notre Chatbot
             </button>{' '}

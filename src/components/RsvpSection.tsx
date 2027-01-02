@@ -106,17 +106,17 @@ export const RsvpSection: React.FC = () => {
     <section className="px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
-          <h1 className="font-script text-5xl text-[#9E4424] sm:text-6xl">
+          <h1 className="font-script text-5xl text-[#B24F30] sm:text-6xl">
             Confirmer votre présence
           </h1>
           <p className="mx-auto mt-2 max-w-xl text-sm text-[#785545] sm:text-base">
             Merci de nous faire parvenir votre réponse avant le{' '}
-            <strong className="text-[#9E4424]">{WEDDING_CONFIG.rsvpDeadline}</strong>.
+            <strong className="text-[#B24F30]">{WEDDING_CONFIG.rsvpDeadline}</strong>.
           </p>
           <BotanicalDivider className="mx-auto mt-3 h-6 w-44" />
         </div>
 
-        <div className="fairepart-ivory mt-10 rounded-2xl border-2 border-[#9E4424]/30 p-6 sm:p-8">
+        <div className="fairepart-ivory mt-10 rounded-2xl border-2 border-[#B24F30]/30 p-6 sm:p-8">
           <h2 className="font-serif text-2xl font-semibold text-[#4A2B1D]">Formulaire RSVP</h2>
 
           {!editing && savedRsvp ? (
@@ -164,7 +164,7 @@ export const RsvpSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="mt-5 rounded-full border border-[#B85A3A]/40 bg-[#FFFDF9] px-5 py-2 text-xs font-semibold text-[#934227] transition hover:bg-[#B85A3A] hover:text-white"
+                className="mt-5 rounded-full border border-[#B85A3A]/40 bg-[#FFFDF9] px-5 py-2 text-xs font-semibold text-[#B24F30] transition hover:bg-[#B85A3A] hover:text-white"
               >
                 Modifier ma réponse
               </button>
@@ -218,7 +218,7 @@ export const RsvpSection: React.FC = () => {
                   <label
                     className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm transition ${
                       attending === 'yes'
-                        ? 'border-[#B85A3A] bg-[#B85A3A]/10 font-semibold text-[#934227]'
+                        ? 'border-[#B85A3A] bg-[#B85A3A]/10 font-semibold text-[#B24F30]'
                         : 'border-[#E8D5C4] text-[#6B5649]'
                     }`}
                   >
@@ -398,7 +398,7 @@ export const RsvpSection: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9E4424] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[#FAF6EE] shadow-sm transition hover:bg-[#7E341A] disabled:opacity-60"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B24F30] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[#FAF6EE] shadow-sm transition hover:bg-[#7E341A] disabled:opacity-60"
               >
                 {submitting ? 'Enregistrement en cours...' : 'Envoyer ma réponse'}
                 <ArrowRight className="h-4 w-4" />
