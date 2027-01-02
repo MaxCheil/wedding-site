@@ -87,7 +87,7 @@ export const QuizAndChatSection: React.FC = () => {
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center">
         <h1 className="font-script text-5xl text-[#9E4424] sm:text-6xl">
-          Quiz &amp; Mini-Chatbot
+          Quiz et Mini-Chatbot
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-sm text-[#785545] sm:text-base">
           Testez vos connaissances sur nos voyages et obtenez des réponses instantanées pour organiser votre venue.

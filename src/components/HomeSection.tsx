@@ -48,7 +48,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
             <MonogramCM light className="mx-auto h-20 w-24 sm:h-28 sm:w-32" />
 
             <p className="mt-2 font-serif text-lg font-medium tracking-wide text-[#FAF6EE] sm:mt-3 sm:text-2xl">
-              Camille &amp; Maxence
+              Camille et Maxence
             </p>
 
             <h1 className="mt-2.5 font-script text-[2.15rem] leading-tight text-[#FAF6EE] sm:mt-3 sm:text-6xl">
@@ -186,7 +186,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
               Haverskerque &amp; Alentours
             </span>
             <h3 className="mt-2 font-script text-3xl text-[#4A2B1D]">
-              Infos Pratiques &amp; Contacts
+              Infos Pratiques et Contacts
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#785545]">
               Accès à La Ferme d’Hercule (1990 Rue de Merville, 59660 Haverskerque), parking sur place, FAQ et contacts des témoins.
