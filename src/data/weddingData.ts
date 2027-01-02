@@ -90,7 +90,7 @@ export const TRAVEL_DESTINATIONS: TravelDestination[] = [
     dateLabel: 'Depuis 2017',
     title: 'Notre port d’attache',
     memory:
-      'La ville où nous vivons et d’où partent toutes nos aventures depuis 2017 : balades le long de la Seine, cafés parisiens et retours à la maison après chaque voyage.',
+      'La ville où nous vivons et d’où partent toutes nos aventures depuis 2017 : balades le long de la Seine, Starbucks à gogo et retours à la maison après chaque voyage.',
     highlight: 'Notre ville de cœur & point de départ de tous nos voyages',
     stampCode: 'PAR • HOME',
     coordinates: [2.3522, 48.8566],
