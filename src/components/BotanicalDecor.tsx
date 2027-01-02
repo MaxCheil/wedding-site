@@ -552,3 +552,266 @@ export const DestinationArtwork: React.FC<{ destination: TravelDestination }> = 
     </svg>
   );
 };
+
+/**
+ * Illustration au trait inspirée du faire-part : porche en briques de La Ferme d'Hercule,
+ * cour pavée, arbre central, bâtiments de ferme et hortensias en pots.
+ */
+export const FermeHerculeIllustration: React.FC<{ className?: string }> = ({
+  className = '',
+}) => {
+  const stroke = '#FAF6EE';
+
+  // Voussoirs radiaux de l'arche
+  const archAngles = Array.from({ length: 21 }, (_, i) => (Math.PI * i) / 20);
+  // Lignes horizontales des piliers en briques
+  const pillarRows = [148, 160, 172, 184, 196, 208, 220, 232, 244, 256, 268];
+
+  return (
+    <svg
+      viewBox="0 0 360 310"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Illustration de La Ferme d'Hercule"
+    >
+      <defs>
+        <clipPath id="ferme-arch-interior">
+          <path d="M74 282 L74 138 A106 94 0 0 1 286 138 L286 282 Z" />
+        </clipPath>
+      </defs>
+
+      {/* Intérieur de la cour (clippé sous l'arche) */}
+      <g clipPath="url(#ferme-arch-interior)">
+        {/* Bâtiment principal du fond */}
+        <polygon points="88,166 102,140 258,140 272,166" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        {/* Tuiles du toit principal */}
+        {Array.from({ length: 22 }, (_, i) => {
+          const x = 104 + i * 7;
+          return (
+            <line
+              key={`roof-${x}`}
+              x1={x}
+              y1="140"
+              x2={x - 6}
+              y2="166"
+              stroke={stroke}
+              strokeWidth="0.55"
+              opacity="0.7"
+            />
+          );
+        })}
+        {/* Cheminées */}
+        <rect x="134" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+        <rect x="218" y="128" width="9" height="14" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+
+        {/* Façade du bâtiment principal */}
+        <rect x="92" y="166" width="176" height="34" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        {/* Fenêtres et portes de la façade */}
+        {[106, 126, 198, 218, 238].map((wx) => (
+          <g key={`win-${wx}`}>
+            <rect x={wx} y="173" width="11" height="15" stroke={stroke} strokeWidth="0.8" />
+            <line x1={wx + 5.5} y1="173" x2={wx + 5.5} y2="188" stroke={stroke} strokeWidth="0.6" />
+            <line x1={wx} y1="180.5" x2={wx + 11} y2="180.5" stroke={stroke} strokeWidth="0.6" />
+          </g>
+        ))}
+        {/* Porte centrale */}
+        <rect x="148" y="172" width="12" height="28" stroke={stroke} strokeWidth="0.85" />
+        <rect x="254" y="174" width="10" height="26" stroke={stroke} strokeWidth="0.85" />
+
+        {/* Aile gauche en perspective */}
+        <polygon points="72,146 98,162 98,204 72,220" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        <polygon points="72,146 98,162 94,140 72,126" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+        <path d="M78 214 L78 192 Q84 186 90 192 L90 208" stroke={stroke} strokeWidth="0.8" />
+
+        {/* Aile droite en perspective */}
+        <polygon points="288,146 262,162 262,204 288,220" stroke={stroke} strokeWidth="1" fill="#9E4424" />
+        <polygon points="288,146 262,162 266,140 288,126" stroke={stroke} strokeWidth="0.9" fill="#9E4424" />
+
+        {/* Pelouse centrale */}
+        <polygon
+          points="106,204 254,204 268,232 92,232"
+          stroke={stroke}
+          strokeWidth="1"
+          fill="#9E4424"
+        />
+        <polygon
+          points="112,208 248,208 259,228 101,228"
+          stroke={stroke}
+          strokeWidth="0.7"
+          opacity="0.85"
+        />
+
+        {/* Arbre central majestueux */}
+        <g>
+          {/* Tronc et branches */}
+          <path
+            d="M177 224 Q178 202 175 184 M183 224 Q182 202 185 184 M178 196 L164 176 M182 194 L196 175 M180 188 L180 166"
+            stroke={stroke}
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          {/* Houppier feuillu */}
+          <path
+            d="M180 112
+               C164 112, 154 121, 152 130
+               C138 130, 128 140, 130 152
+               C120 158, 122 173, 136 177
+               C142 184, 158 184, 168 179
+               C175 184, 186 184, 193 179
+               C204 184, 218 183, 224 176
+               C238 172, 240 157, 229 151
+               C232 139, 221 129, 207 130
+               C205 120, 195 112, 180 112 Z"
+            fill="#9E4424"
+            stroke={stroke}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          {/* Détails du feuillage */}
+          <path
+            d="M148 148 Q158 140 168 147 M172 136 Q182 128 192 136 M192 152 Q204 144 214 152 M156 164 Q168 158 178 165 M184 164 Q196 158 206 165"
+            stroke={stroke}
+            strokeWidth="0.75"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
+        </g>
+
+        {/* Pavage en briques au premier plan de la cour */}
+        {[238, 246, 254, 262, 270, 278].map((y, idx) => (
+          <g key={`pave-${y}`}>
+            <line x1="74" y1={y} x2="286" y2={y} stroke={stroke} strokeWidth="0.75" opacity="0.85" />
+            {Array.from({ length: 11 }, (_, j) => {
+              const x = 82 + j * 19 + (idx % 2 === 0 ? 0 : 9);
+              return (
+                <line
+                  key={`pj-${y}-${j}`}
+                  x1={x}
+                  y1={y}
+                  x2={x - 3}
+                  y2={y + 8}
+                  stroke={stroke}
+                  strokeWidth="0.65"
+                  opacity="0.75"
+                />
+              );
+            })}
+          </g>
+        ))}
+      </g>
+
+      {/* Porche / Arche en briques */}
+      <g>
+        {/* Mur de briques supérieur gauche et droit */}
+        <path d="M26 42 L334 42 M26 54 L334 54 M26 66 L122 66 M238 66 L334 66 M26 78 L96 78 M264 78 L334 78" stroke={stroke} strokeWidth="0.75" opacity="0.8" />
+        {/* Joints verticaux du haut */}
+        {[46, 78, 110, 142, 174, 206, 238, 270, 302].map((x) => (
+          <line key={`topj1-${x}`} x1={x} y1="42" x2={x} y2="54" stroke={stroke} strokeWidth="0.7" opacity="0.75" />
+        ))}
+        {[62, 94, 126, 158, 190, 222, 254, 286, 318].map((x) => (
+          <line key={`topj2-${x}`} x1={x} y1="54" x2={x} y2="66" stroke={stroke} strokeWidth="0.7" opacity="0.75" />
+        ))}
+
+        {/* Arc extérieur et arc intérieur */}
+        <path d="M46 282 L46 136 A134 118 0 0 1 314 136 L314 282" stroke={stroke} strokeWidth="1.4" />
+        <path d="M74 282 L74 138 A106 94 0 0 1 286 138 L286 282" stroke={stroke} strokeWidth="1.4" />
+        {/* Double filet intérieur de l'arche */}
+        <path d="M62 282 L62 137 A118 104 0 0 1 298 137 L298 282" stroke={stroke} strokeWidth="0.8" opacity="0.85" />
+
+        {/* Voussoirs de l'arche */}
+        {archAngles.map((angle, idx) => {
+          const x1 = 180 - 106 * Math.cos(angle);
+          const y1 = 138 - 94 * Math.sin(angle);
+          const x2 = 180 - 134 * Math.cos(angle);
+          const y2 = 136 - 118 * Math.sin(angle);
+          return (
+            <line
+              key={`voussoir-${idx}`}
+              x1={x1.toFixed(1)}
+              y1={y1.toFixed(1)}
+              x2={x2.toFixed(1)}
+              y2={y2.toFixed(1)}
+              stroke={stroke}
+              strokeWidth="0.85"
+            />
+          );
+        })}
+
+        {/* Assises de briques sur les piliers */}
+        {pillarRows.map((y, idx) => (
+          <g key={`pillar-${y}`}>
+            <line x1="26" y1={y} x2="74" y2={y} stroke={stroke} strokeWidth="0.8" opacity="0.85" />
+            <line x1="286" y1={y} x2="334" y2={y} stroke={stroke} strokeWidth="0.8" opacity="0.85" />
+            <line
+              x1={idx % 2 === 0 ? 46 : 58}
+              y1={y}
+              x2={idx % 2 === 0 ? 46 : 58}
+              y2={y + 12}
+              stroke={stroke}
+              strokeWidth="0.7"
+              opacity="0.75"
+            />
+            <line
+              x1={idx % 2 === 0 ? 314 : 302}
+              y1={y}
+              x2={idx % 2 === 0 ? 314 : 302}
+              y2={y + 12}
+              stroke={stroke}
+              strokeWidth="0.7"
+              opacity="0.75"
+            />
+          </g>
+        ))}
+
+        {/* Ligne de sol */}
+        <line x1="26" y1="282" x2="334" y2="282" stroke={stroke} strokeWidth="1.2" />
+      </g>
+
+      {/* Deux pots d'hortensias à l'entrée du porche */}
+      {[96, 264].map((px) => (
+        <g key={`pot-${px}`} transform={`translate(${px}, 256)`}>
+          {/* Pot */}
+          <polygon
+            points="-13,0 13,0 9,26 -9,26"
+            fill="#9E4424"
+            stroke={stroke}
+            strokeWidth="1.15"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="-15"
+            y="-4"
+            width="30"
+            height="5"
+            rx="1"
+            fill="#9E4424"
+            stroke={stroke}
+            strokeWidth="1.15"
+          />
+          {/* Feuillage */}
+          <path
+            d="M-16 -4 C-20 -13, -12 -18, -5 -13 C-2 -22, 6 -22, 8 -13 C15 -18, 21 -12, 16 -4 Z"
+            fill="#9E4424"
+            stroke={stroke}
+            strokeWidth="1"
+          />
+          {/* Bouquets d'hortensias */}
+          {[
+            { cx: -8, cy: -16, r: 6.5 },
+            { cx: 8, cy: -16, r: 6.5 },
+            { cx: 0, cy: -22, r: 7 },
+            { cx: 0, cy: -12, r: 5.5 },
+          ].map((b, idx) => (
+            <g key={`bloom-${px}-${idx}`}>
+              <circle cx={b.cx} cy={b.cy} r={b.r} fill="#9E4424" stroke={stroke} strokeWidth="0.95" />
+              <circle cx={b.cx - 2} cy={b.cy - 1.5} r="1.4" stroke={stroke} strokeWidth="0.65" />
+              <circle cx={b.cx + 2} cy={b.cy - 1} r="1.4" stroke={stroke} strokeWidth="0.65" />
+              <circle cx={b.cx} cy={b.cy + 2} r="1.4" stroke={stroke} strokeWidth="0.65" />
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+};

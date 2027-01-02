@@ -50,11 +50,21 @@
     radial-gradient(at 85% 80%, rgba(198, 109, 73, 0.06) 0px, transparent 50%);
 }
 
-/* Cadre carte faire-part terracotta */
+/* Cadre carte faire-part terracotta avec texture papier */
 .fairepart-terracotta {
   background-color: #9E4424;
+  background-image:
+    radial-gradient(at 20% 15%, rgba(250, 246, 238, 0.08) 0px, transparent 55%),
+    radial-gradient(at 80% 85%, rgba(74, 43, 29, 0.18) 0px, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
   color: #FAF6EE;
-  box-shadow: 0 18px 38px -12px rgba(74, 43, 29, 0.28);
+  box-shadow: 0 22px 44px -14px rgba(74, 43, 29, 0.34);
 }
 
 /* Cadre carte faire-part ivoire */

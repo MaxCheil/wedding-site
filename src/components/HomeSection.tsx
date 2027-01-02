@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Calendar, Compass, Heart, MapPin, MessageCircle } from 'lucide-react';
 import { TRAVEL_DESTINATIONS, WEDDING_CONFIG } from '../data/weddingData';
-import { BotanicalDivider, BotanicalFrame, DestinationVisual, MonogramCM } from './BotanicalDecor';
+import {
+  BotanicalDivider,
+  BotanicalFrame,
+  DestinationVisual,
+  FermeHerculeIllustration,
+  MonogramCM,
+} from './BotanicalDecor';
 
 export type PageId = 'home' | 'travel' | 'schedule' | 'info' | 'quiz' | 'rsvp';
 
@@ -44,28 +50,27 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onNavigate, onOpenChat
         <div className="fairepart-terracotta relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-3.5 sm:p-10">
           {/* Couronne de feuillage sur les 4 côtés comme sur le faire-part */}
           <BotanicalFrame light />
-          <div className="relative z-10 px-3 py-8 text-center sm:px-10 sm:py-12">
-            <MonogramCM light className="mx-auto h-20 w-24 sm:h-28 sm:w-32" />
+          <div className="relative z-10 px-4 py-10 text-center sm:px-12 sm:py-14">
+            <MonogramCM light className="mx-auto h-24 w-28 sm:h-32 sm:w-36" />
 
-            <p className="mt-2 font-serif text-lg font-medium tracking-wide text-[#FAF6EE] sm:mt-3 sm:text-2xl">
+            <p className="mt-4 font-script text-4xl leading-tight text-[#FAF6EE] sm:mt-5 sm:text-6xl">
               Camille et Maxence
             </p>
 
-            <h1 className="mt-2.5 font-script text-[2.15rem] leading-tight text-[#FAF6EE] sm:mt-3 sm:text-6xl">
+            {/* Illustration au trait de La Ferme d'Hercule comme sur le faire-part */}
+            <FermeHerculeIllustration className="mx-auto mt-4 w-full max-w-[270px] sm:mt-6 sm:max-w-[330px]" />
+
+            <h1 className="mt-4 font-script text-[2.1rem] leading-tight text-[#FAF6EE] sm:mt-6 sm:text-5xl">
               Samedi 11 Septembre 2027
             </h1>
 
-            <BotanicalDivider light className="mx-auto mt-3 h-6 w-44 opacity-90" />
+            <BotanicalDivider light className="mx-auto mt-4 h-6 w-44 opacity-85" />
 
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium text-[#FAF6EE]/90 sm:text-base">
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#FAF6EE]/90 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-[#FAF6EE]" />
                 {WEDDING_CONFIG.venueTitle} • {WEDDING_CONFIG.venueName}, {WEDDING_CONFIG.venueAddress}
               </span>
-            </p>
-
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#FAF6EE]/85 sm:text-base">
-              Nous avons le plaisir de vous inviter à célébrer notre mariage à La Ferme d’Hercule.
             </p>
 
             {/* Compte à rebours */}
