@@ -342,7 +342,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Les enfants sont-ils conviés ?',
     answer:
-      'Afin que chacun puisse profiter pleinement de la journée et de la soirée, le mariage est prévu sans enfant, sauf nécessité.',
+      'Afin que chacun puisse profiter pleinement de la journée et de la soirée, le mariage est prévu sans enfant, sauf impossibilité.',
   },
 ];
 
